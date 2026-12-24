@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart office IoT lessons</title>
+<meta name="claude:search" content="A Thai and English course on smart office IoT systems. After choosing a language and reading a short guide, learners pick stations on a metro-style map of 20 solutions, read how each one senses, decides and acts, and answer a check question. It also has an office automation simulator, a guide to BACnet, MQTT, KNX, DALI-2 and APIs with an MQTT topic tester, a ten-question test, and a 3D office that opens after the test. Voice or typed commands, reading aloud, large text and high contrast are built in. Also known as: IoT training app, smart building tutorial, digital twin demo.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+Thai:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#a9d3fd,#0f1b33);--bg2:light-dark(#d9ecff,#172849);--ink:light-dark(#16233f,#eef4ff);--soft:light-dark(#455778,#b2c2de);--rule:light-dark(#c6d8ee,#34486e);--card:light-dark(rgb(255 255 255/.78),rgb(255 255 255/.07));--solid:light-dark(#fff,#1d2d4d);--accent:light-dark(#2f6be8,#3569dd);--tint:light-dark(#e3efff,#26395f);--red:#ef6262;--blue:#2f6be8;--amber:#f6bb45;--green:#35b981;--dark:#16233f;--ease:cubic-bezier(.22,.8,.26,1);--shadow:0 10px 30px light-dark(rgb(36 84 150/.14),rgb(0 0 0/.3))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:linear-gradient(160deg,var(--bg),var(--bg2)) fixed var(--bg);color:var(--ink);font:16px/1.5 Figtree,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(16px,2.6vw,36px) max(16px,calc((100vw - 1240px)/2),4vw)}
+header{padding-bottom:0}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(28px,3.6vw,44px)}h2{font-size:clamp(26px,3.2vw,38px)}h3{font-size:20px;line-height:1.3}
+html[lang=th] :is(h1,h2,h3){line-height:1.35;letter-spacing:0}
+.lead{max-width:68ch;margin-top:8px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}[tabindex="-1"]:focus{outline:0}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn,.big{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:var(--solid);color:var(--ink);border-radius:14px;padding:9px 18px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px light-dark(rgb(36 84 150/.12),rgb(0 0 0/.25));transition:transform .18s var(--ease),background .25s,color .25s}
+.btn:hover,.big:hover{transform:translateY(-2px)}.btn:active,.big:active,.opt:active,.half:active,.rules button:active{transform:scale(.96)}
+.btn.on,.big{background:var(--accent);color:#fff}.big{min-height:52px;padding:8px 28px;font-weight:800;font-size:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.card,.white,#lesson,#mapcard{background:var(--card);border-radius:24px;box-shadow:var(--shadow)}
+.tag{display:inline-block;font-weight:800;border-radius:9px;padding:2px 11px;font-size:15px}
+
+#top{position:sticky;top:0;z-index:5;background:light-dark(rgb(205 230 255/.86),rgb(18 32 60/.88));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;gap:4px 18px;padding:5px max(16px,calc((100vw - 1240px)/2),4vw)}
+#top a,#top button{color:inherit;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:none;background:none;border:0;padding:0;white-space:nowrap}
+#brand{font-weight:800!important;margin-right:auto}
+#sections{position:relative;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;background:var(--card);border-radius:14px}
+#sections a{flex:none;padding:0 13px;position:relative;z-index:1;transition:color .25s}#sections a[aria-current]{color:#fff}
+#ind{position:absolute;left:0;top:0;height:100%;width:0;border-radius:14px;background:var(--accent);transition:transform .42s var(--ease),width .42s var(--ease)}
+#sections .lock::before{content:"";width:11px;height:9px;border-radius:2px;background:currentColor;margin:6px 7px 0 0;box-shadow:0 -4px 0 -2px currentColor}
+#top #swap{background:var(--solid);border-radius:14px;padding:0 14px}
+@media(max-width:1099px){#top{flex-wrap:wrap}#sections{order:9;width:100%}}
+
+#language{min-height:100vh;min-height:100dvh;padding:24px 16px;display:grid;place-content:center;gap:clamp(24px,5vh,48px)}
+#language h1{text-align:center;line-height:1.4}
+.halves{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:clamp(12px,2.4vw,28px);justify-content:center}
+.half{display:grid;justify-items:center;gap:8px;background:var(--card);box-shadow:var(--shadow);border-radius:28px;color:inherit;text-decoration:none;text-align:center;padding:clamp(24px,4vw,44px) 12px;transition:transform .3s var(--ease),background .3s}
+.half:hover{background:var(--solid);transform:translateY(-6px)}
+.half b{font-size:clamp(32px,5vw,52px);font-weight:800;line-height:1.35}
+.rings{position:relative;display:grid;place-items:center;width:132px;height:132px;color:#fff;isolation:isolate}
+.rings::before,.rings::after,.rings i{content:"";position:absolute;inset:0;border-radius:50%;background:var(--c,var(--accent));opacity:.16;animation:ring 3.2s ease-in-out infinite;z-index:-1}
+.rings::after{inset:18%;opacity:.35;animation-delay:.25s}.rings i{inset:31%;opacity:1;animation:none}
+.rings svg{width:30px;height:30px}
+
+#guide ol{list-style:none;margin:clamp(18px,3vw,34px) 0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(5,minmax(0,1fr))}
+#guide li{background:var(--card);box-shadow:var(--shadow);border-radius:24px;padding:20px 18px}
+#guide li svg{display:block;width:68px;height:68px}#guide li circle:first-child{stroke:none}
+#guide h2{font-size:19px;margin:14px 0 4px}
+@media(max-width:900px){#guide ol{grid-template-columns:1fr;gap:9px}#guide li{display:grid;grid-template-columns:52px 1fr;column-gap:14px;padding:11px 14px;align-items:center}#guide li svg{width:52px;height:52px;grid-row:1/3}#guide h2{margin:0;align-self:end}#guide li p{align-self:start;line-height:1.4}}
+
+#learn{display:grid;gap:22px;padding-top:18px}
+#mapcard{padding:22px;align-self:stretch}
+#map{position:relative}#map svg{position:absolute;inset:0;width:100%;height:100%}
+#map path{fill:none;stroke-width:9;stroke-linejoin:round;stroke-dasharray:1;animation:line 1.2s var(--ease) backwards}
+#hub{position:absolute;top:0;transform:translateX(-50%);background:var(--accent);color:#fff;font-weight:800;border-radius:14px;height:48px;display:grid;place-items:center;padding:0 18px;white-space:nowrap}
+.line{position:absolute;font-weight:800;border-radius:9px;padding:2px 9px;font-size:15px;white-space:nowrap}
+.stop{position:absolute;height:48px;border:0;background:none;padding:0 4px 0 36px;text-align:left;font-size:15px;line-height:1.2;font-weight:600}
+.stop i{position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:var(--solid);border:4px solid var(--ink);display:grid;place-items:center;transition:transform .25s var(--ease),background .3s}
+.stop:hover i{transform:scale(1.18)}.stop.done i{background:var(--ink)}
+.stop.done i::after{content:"";width:5px;height:10px;border:solid var(--solid);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px);animation:pop .4s var(--ease)}
+.stop span{transition:background .25s,box-shadow .25s,color .25s;border-radius:3px}.stop[aria-current] span{background:var(--accent);color:#fff;box-shadow:0 0 0 5px var(--accent)}
+.prog{height:10px;border-radius:9px;background:var(--rule);overflow:hidden;margin-top:14px}.prog i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--red) 0 25%,var(--blue) 0 50%,var(--amber) 0 75%,var(--green) 0);background-size:var(--w) 100%;transition:width .6s var(--ease)}
+#lesson{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:18px clamp(16px,2.2vw,26px)}
+.lh,.lf{display:flex;align-items:center;gap:10px;flex:none}.lh>:last-child{margin-left:auto;color:var(--soft);font-weight:600;font-size:15px}
+.back{display:flex;align-items:center;min-height:44px;gap:4px;color:inherit;font-weight:600;text-decoration:none}
+.lf{justify-content:space-between;padding-top:12px}.lf .btn{min-width:96px;padding-inline:14px;white-space:nowrap}.tag,.back{white-space:nowrap}
+.dots{display:flex}.dots button{border:0;background:none;width:32px;padding:0;display:grid;place-items:center}
+.dots i{width:9px;height:9px;border-radius:9px;background:var(--rule);transition:width .35s var(--ease),background .35s}.dots [aria-current] i{width:26px;background:var(--accent)}
+.pg{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center;padding:6px 2px}
+.pg h2{font-size:clamp(23px,2.6vw,30px);margin-bottom:8px}.pg .rings{align-self:center;margin-bottom:16px;flex:none}
+.ghost{position:absolute;left:clamp(16px,2.2vw,26px);right:clamp(16px,2.2vw,26px);overflow:hidden;pointer-events:none}
+.tip{background:var(--tint);border-radius:16px;padding:12px 16px;margin-top:16px}
+.flow{list-style:none;margin:8px 0 0;padding:0}
+.flow li{position:relative;display:grid;padding:0 0 13px 52px;min-height:58px;line-height:1.4}
+.flow li .ic{position:absolute;left:0;top:0;width:38px;height:38px;padding:9px;border-radius:12px;background:var(--c);color:var(--k)}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:17px;top:42px;bottom:4px;width:4px;border-radius:4px;background:var(--c);transform-origin:top;animation:grow .4s var(--ease) backwards;animation-delay:calc(var(--i)*.13s + .25s)}
+.opt{display:block;width:100%;text-align:left;margin-top:9px;border:2px solid transparent;background:var(--solid);color:var(--ink);border-radius:14px;padding:9px 14px;line-height:1.4;box-shadow:0 1px 5px light-dark(rgb(36 84 150/.12),rgb(0 0 0/.2));transition:transform .18s var(--ease),border-color .2s,background .3s}
+.opt:not(:disabled):hover{border-color:var(--accent)}.opt:disabled{cursor:default;opacity:1}
+.opt.yes{border-color:var(--green);background:color-mix(in srgb,var(--green) 22%,var(--solid));font-weight:600;animation:pop .45s var(--ease)}
+.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 18%,var(--solid));animation:shake .4s}
+.opt.yes::after,.opt.no::after{content:" ✓";font-weight:800}.opt.no::after{content:" ✕"}
+.why{margin-top:12px;animation:up .4s var(--ease) backwards .12s}
+@media(min-width:1040px){#learn{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.back{display:none}#lesson{height:540px}}
+@media(max-width:1039px){#lesson{display:none}.reading #lesson{display:flex;height:calc(100vh/var(--z,1) - 136px);height:calc(100dvh/var(--z,1) - 136px);min-height:380px;max-height:760px}.reading #mapcard,.reading header{display:none}}
+
+@media(max-width:1039px) and (max-height:740px){#top.reading #sections{display:none}.reading #learn{padding-block:10px}.reading #lesson{height:calc(100vh/var(--z,1) - 76px);height:calc(100dvh/var(--z,1) - 76px);padding:8px 14px 12px;font-size:15px;line-height:1.4}.pg h2{font-size:21px;margin-bottom:6px}.pg h3{font-size:17px}.pg .rings{width:84px;height:84px;margin-bottom:10px}.flow li{padding-bottom:8px;min-height:50px}.flow li .ic{width:34px;height:34px}.opt{margin-top:7px;padding:7px 12px}.why{margin-top:8px}.tip{margin-top:10px;padding:10px 13px}.lf{padding-top:6px}}
+.labgrid{display:grid;gap:18px;margin-top:16px}@media(min-width:960px){.labgrid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.white{overflow:hidden}#scene svg{display:block;width:100%}#scene svg *{transition:fill .4s,opacity .4s}
+.rooms{display:grid;grid-template-columns:55% 25% 20%;font-weight:600;font-size:14px;text-align:center;padding:6px 0}
+.read{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:8px 14px 16px;margin:0}
+.read div{display:grid;justify-items:center;text-align:center;align-content:start}
+.read svg{width:100%;max-width:78px;transform:rotate(135deg);fill:none;stroke-width:7;stroke-linecap:round}
+.read .t{stroke:var(--rule);stroke-dasharray:75 100}.read .v{stroke:var(--accent);transition:stroke-dasharray .6s var(--ease)}
+.read dt{font-size:14px;color:var(--soft);line-height:1.25;order:3}.read dd{margin:-10px 0 2px;font-size:17px;font-weight:800;line-height:1.2;order:2}
+@media(max-width:600px){.read{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ctl{padding:18px 20px}.ctl label{display:block;font-weight:600;margin-bottom:10px}.ctl output{float:right;font-weight:800;color:var(--accent)}
+:root .ctl output{color:light-dark(#2459cc,#9dc0ff)}
+.ctl input[type=range]{display:block;width:100%;height:34px;accent-color:var(--accent);margin:0}
+.ctl select{display:block;width:100%;min-height:46px;border:0;border-radius:14px;background:var(--solid);padding:0 12px;margin-top:4px}
+.ctl .chk{display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:46px;margin:0}
+.chk input{appearance:none;flex:none;order:2;width:52px;height:30px;margin:0;border-radius:30px;background:var(--soft);position:relative;transition:background .3s;cursor:pointer}
+.chk input::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgb(0 0 0/.3);transition:transform .3s var(--ease)}
+.chk input:checked{background:var(--accent)}.chk input:checked::after{transform:translateX(22px)}
+.rules{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.rules button{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;width:100%;height:100%;text-align:left;border:0;border-radius:18px;background:var(--card);padding:11px 14px;line-height:1.35;transition:background .35s,color .35s,transform .2s var(--ease)}
+.rules .ic{grid-row:1/3}.rules b{align-self:end}.rules button>span{align-self:start}
+.rules .on{background:var(--accent);color:#fff}
+
+.seg{display:none}
+@media(max-width:959px){
+#lab{height:calc(100vh/var(--z,1) - 104px);height:calc(100dvh/var(--z,1) - 104px);min-height:430px;max-height:1000px;display:flex;flex-direction:column;gap:10px;padding-block:12px;overflow:hidden;overflow:clip}
+#lab>h2{font-size:24px}#lab>.lead{display:none}
+#presets{margin:0 -16px;padding:2px 16px 6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex:none}#presets .btn{flex:none}
+.labgrid,.labgrid>.white:first-child{display:contents}
+#scene{order:1;flex:none;align-self:center;width:min(100%,calc((100dvh/var(--z,1) - 480px)*2.2));min-width:min(100%,230px);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.rooms{display:none}
+.seg{order:2;display:flex;flex:none;background:var(--card);border-radius:14px}.seg button{flex:1;border:0;background:none;border-radius:14px;font-weight:600;transition:background .3s,color .3s}.seg .on{background:var(--accent);color:#fff}
+#read,.ctl,#rules{order:3;flex:1 1 0;min-height:0;margin:0;border-radius:20px;overflow-y:auto;animation:up .35s var(--ease)}
+#read,.ctl{background:var(--card);box-shadow:var(--shadow)}
+#lab[data-v=ctl] :is(#read,#rules),#lab[data-v=read] :is(.ctl,#rules),#lab[data-v=rules] :is(#read,.ctl){display:none}
+#labnote{order:4;margin:0!important;font-size:13px!important;line-height:1.35}#lab:not([data-v=read]) #labnote{display:none}
+#read{grid-template-columns:repeat(3,minmax(0,1fr));align-content:space-evenly;padding:8px}#read svg{max-width:clamp(52px,9.5vh,110px)}
+.ctl{padding:8px 16px;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-content:space-evenly}.ctl label{margin:0;grid-column:1/-1}.ctl input[type=range]{height:30px}
+.ctl label[for=room]{display:flex;align-items:center;gap:12px;white-space:nowrap}.ctl select{margin:0;min-height:44px}
+.ctl .chk{grid-column:auto;font-size:14px;line-height:1.25;gap:8px}
+#rules{grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px;padding:2px}#rules button{padding:5px 10px;gap:0 8px;font-size:14px;line-height:1.25;border-radius:14px}#rules button>span{display:none}#rules b{align-self:center;font-weight:600}#rules .ic{grid-row:1}
+#rules em{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:959px) and (min-height:900px){#rules button>span{display:block}#rules button{font-size:15px}#rules .ic{grid-row:1/3}#rules b{align-self:end}}
+@media(max-width:959px) and (max-height:740px){#lab{gap:7px;padding-block:8px}#lab>h2{display:none}.ctl label{font-size:15px;line-height:1.3}.ctl input[type=range]{height:24px}#rules button{font-size:13px}}
+.proto{display:grid;gap:14px;margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.proto>div{background:var(--card);box-shadow:var(--shadow);border-radius:22px;padding:18px 20px;display:grid;gap:8px;align-content:start}
+.proto h3{font-size:23px;font-weight:800}.proto code{display:block;background:var(--tint);border-radius:10px;padding:8px 12px}
+code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.try{margin-top:14px;padding:20px;border-radius:24px;background:var(--card);box-shadow:var(--shadow);display:grid;gap:14px 32px}@media(min-width:760px){.try{grid-template-columns:1fr 1fr}}
+#topic{display:block;width:100%;min-height:48px;margin-top:6px;padding:0 14px;border:0;border-radius:14px;background:var(--solid);font:16px ui-monospace,Consolas,monospace}
+#topics{list-style:none;margin:0;padding:0}#topics li{padding:8px 14px;border-radius:12px;margin-bottom:5px;color:var(--soft);transition:background .3s,color .3s}#topics .on{background:var(--accent);color:#fff}
+.plan{display:grid;gap:14px;margin:18px 0}@media(min-width:760px){.plan{grid-template-columns:1.4fr 1fr 1fr}}
+.plan>div{background:var(--card);box-shadow:var(--shadow);border-radius:22px;padding:18px 20px}
+.plan ul{list-style:none;margin:8px 0 0;padding:0}.plan li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--rule)}.plan li span:last-child{color:var(--soft);text-align:right}
+#test .card{padding:clamp(18px,3vw,30px);margin-top:16px;max-width:760px}
+.score{font-size:60px;font-weight:800;line-height:1.1;animation:pop .6s var(--ease)}
+.bar{height:10px;background:var(--rule);border-radius:9px;margin-bottom:16px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--accent);transition:width .5s var(--ease)}
+.unlock{margin-top:18px;padding:20px;border-radius:20px;background:var(--tint)}.unlock p{font-weight:600;margin-bottom:12px}
+
+html.app,html.app body{height:100%;overflow:hidden}html.app body{display:flex;flex-direction:column;min-height:0}
+/* The panel slides over the 3D view, which is resized once at the end, not on every frame. */
+#office{padding:0;flex:1;min-height:0;position:relative;overflow:hidden;--w:350px;--h:0px}
+#stage{position:absolute;inset:0 var(--w) var(--h) 0;transition:inset 0s .38s;overflow:hidden;background:#9db4d4;color:var(--dark);touch-action:none}
+#stage canvas{display:block;position:absolute;inset:0;animation:fade .8s}
+#marks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.mk{position:absolute;left:-22px;top:-22px;width:44px;height:44px;padding:0;border:0;background:none;pointer-events:auto;display:grid;place-items:center}
+.mk i{width:22px;height:22px;border-radius:50%;background:#fff;border:6px solid var(--c);box-shadow:0 0 0 2px #fff,0 3px 8px rgb(16 32 64/.45);transition:transform .25s var(--ease)}
+.mk:hover i{transform:scale(1.25)}
+.say{position:absolute;left:0;top:0;background:var(--dark);color:#fff;font-weight:600;font-size:13px;line-height:1.3;padding:5px 11px;border-radius:12px;white-space:nowrap;pointer-events:none;z-index:2;box-shadow:0 4px 14px rgba(20,35,63,.3)}.say[hidden]{display:none}
+.mk span{position:absolute;left:38px;top:8px;background:#fff;color:var(--dark);font-weight:600;font-size:14px;padding:3px 10px;border-radius:9px;white-space:nowrap;pointer-events:none;opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .25s var(--ease)}
+.mk.sel span,.mk.lab span,.mk:hover span,.mk:focus-visible span{opacity:1;transform:none}.mk.sel,.mk:hover,.mk:focus-visible{z-index:2}
+.mk.sel i{transform:scale(1.35);background:var(--c);border-color:#fff}.mk.sel::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--c);opacity:.4;animation:ping 1.6s ease-out infinite}
+.chips{position:absolute;left:0;right:0;display:flex;gap:8px;overflow-x:auto;padding:12px;scrollbar-width:none;touch-action:pan-x}
+.chips button,#cam button{flex:none;border:0;background:rgb(255 255 255/.92);color:var(--dark);border-radius:14px;padding:6px 15px;font-weight:600;box-shadow:0 2px 10px rgb(16 32 64/.18);transition:background .25s,color .25s,transform .18s var(--ease)}
+.chips button:active,#cam button:active{transform:scale(.94)}.chips .on{background:#2f6be8;color:#fff}
+#filter3{top:0}#presets3{bottom:0}
+#cam{position:absolute;right:12px;bottom:72px;display:grid;gap:8px}#cam button{width:44px;height:44px;display:grid;place-items:center;padding:0}#cam svg{width:20px;height:20px}
+#msg3{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;font-weight:600;font-size:18px}
+#office.folded #stage{inset:0;transition:none}#office.folded #info{transform:translate(var(--out,100%,0));visibility:hidden;transition:transform .38s var(--ease),visibility 0s .38s}
+#info{position:absolute;inset:0 0 0 auto;width:var(--w);z-index:3;background:linear-gradient(160deg,var(--bg),var(--bg2));transition:transform .38s var(--ease);overflow:hidden auto;padding:22px}
+#fold{position:absolute;top:68px;right:12px;min-width:44px;height:44px;display:flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:0 14px;background:rgb(255 255 255/.92);color:var(--dark);font-weight:600;box-shadow:0 2px 10px rgb(16 32 64/.18)}#fold svg{width:20px;height:20px;transition:transform .38s var(--ease)}.folded #fold svg{transform:rotate(180deg)}#info>div{animation:up .4s var(--ease)}
+#info h1{font-size:28px;margin:0 0 8px}#info h2{font-size:24px;margin:10px 0 8px}#info dl{margin:14px 0 0}#info dt{font-weight:800;margin-top:10px}#info dd{margin:0}
+#info .now{font-size:20px;font-weight:800;line-height:1.35;background:var(--card);border-radius:16px;padding:10px 14px}
+@media(max-width:820px){#office{--w:0px;--h:max(170px,36%);--out:0,100%}#info{inset:auto 0 0;width:auto;height:var(--h);padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}#info h1,#info h2{font-size:21px;margin:6px 0}#info .now{font-size:17px}#info .row{margin-top:12px}}
+@media(min-width:601px) and (max-width:820px){#office{--h:28%}}
+@media(max-width:820px){#fold{padding:0 12px}#fold span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#fold svg{rotate:90deg}}
+@media(max-width:600px){.stop,.line{font-size:13px}.stop{padding-left:33px}#mapcard{padding:16px 12px}.mk:not(.sel) i{width:17px;height:17px;border-width:5px}#cam [data-c=left],#cam [data-c=right]{display:none}.rings{width:108px;height:108px}#language .rings{width:96px;height:96px}}
+@media(max-height:520px) and (orientation:landscape){#office{--w:280px;--h:0px;--out:100%,0}#info{inset:0 0 0 auto;width:var(--w);height:auto;padding:12px 14px}#fold svg{rotate:none}#fold{right:68px}#cam [data-c=left],#cam [data-c=right]{display:none}html.app #sections{display:none}}
+
+.enter>*,.enter .proto>*,.enter .plan>*,.enter .rules>*,.enter li,.enter .half{animation:up .5s var(--ease) backwards}
+:is(.enter,.fromR,.fromL) :nth-child(2){animation-delay:.06s}:is(.enter,.fromR,.fromL) :nth-child(3){animation-delay:.12s}:is(.enter,.fromR,.fromL) :nth-child(4){animation-delay:.18s}:is(.enter,.fromR,.fromL) :nth-child(n+5){animation-delay:.24s}
+#office.enter>*{animation:fade .5s}
+.fromR{animation:fromR .42s var(--ease)}.fromL{animation:fromL .42s var(--ease)}.outL{animation:outL .3s ease-in forwards}.outR{animation:outR .3s ease-in forwards}
+:is(.fromR,.fromL) :is(.flow li,.opt,.tip,.rings){animation:up .45s var(--ease) backwards}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}@keyframes fade{from{opacity:0}}
+@keyframes fromR{from{opacity:0;transform:translateX(70px)}}@keyframes fromL{from{opacity:0;transform:translateX(-70px)}}
+@keyframes outL{to{opacity:0;transform:translateX(-70px)}}@keyframes outR{to{opacity:0;transform:translateX(70px)}}
+@keyframes pop{0%{scale:.8}60%{scale:1.05}}@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+@keyframes ring{50%{transform:scale(.88)}}@keyframes ping{to{transform:scale(1.9);opacity:0}}@keyframes grow{from{transform:scaleY(0)}}@keyframes line{from{stroke-dashoffset:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+html.calm *,html.calm ::before,html.calm ::after{transition:none!important;animation:none!important}
+
+/* accessibility panel and its settings */
+#skip{position:fixed;left:12px;top:-80px;z-index:30}#skip:focus{top:8px}
+#top #aid{background:var(--accent);color:#fff;border-radius:14px;padding:0 12px;gap:8px}#aid svg,#help .ic{width:22px;height:22px}
+@media(max-width:1239px){#aid span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:600px){#top{column-gap:9px}#brand{flex:1 1 0;overflow:hidden;text-overflow:ellipsis;display:block!important;line-height:44px}#top #swap{padding:0 10px}}
+#help{position:fixed;z-index:20;right:16px;bottom:16px;width:min(380px,calc(100% - 32px));max-height:calc(100dvh - 90px);overflow-y:auto;background:var(--solid);border:2px solid var(--accent);border-radius:22px;box-shadow:0 14px 44px rgb(10 25 60/.35);padding:14px 16px;animation:up .3s var(--ease)}
+#help h2{font-size:20px}#help .hh{display:flex;justify-content:space-between;align-items:center}#help .btn{background:var(--tint);box-shadow:none}#help .btn.on{background:var(--accent)}
+#cmd{display:flex;gap:8px;margin:8px 0 6px}#cmd input{flex:1;min-height:48px;padding:0 13px;border:2px solid var(--soft);border-radius:14px;background:var(--solid)}#cmd .btn{padding:0 13px}
+#help #mic[aria-pressed=true]{background:#c62828;color:#fff}
+#heard{font-weight:600;min-height:1.5em;overflow-wrap:anywhere}#hint{color:var(--soft);font-size:15px;margin:2px 0 10px}
+#help .chk{display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:46px;font-weight:600}
+#sizes{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:600}#sizes span{margin-right:auto}#sizes .btn{min-width:48px;padding:0}
+@media(max-width:600px){#help{left:8px;right:8px;bottom:8px;width:auto;max-height:56dvh;padding:8px 12px}#help:is(.listening,.used) :is(#hint,#more){display:none}}
+#help.listening #more{display:none}
+html[data-big]{--z:1.15}html[data-big="2"]{--z:1.3}
+html[data-big] :is(#guide,#mainview,#info>div,#help>div){zoom:var(--z)}html[data-big] #top{font-size:17px}html[data-big="2"] #top{font-size:18px}html[data-big] #aid span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}html[data-big] :is(.chips button,.mk span,.say){font-size:18px}
+@media(max-width:959px){html[data-big] #lab{height:auto;max-height:none;overflow:visible}html[data-big] #lab>*,html[data-big] #lab .labgrid>*,html[data-big] :is(#read,.ctl,#rules){flex:none}html[data-big] #scene{width:100%}html[data-big] :is(.ctl label,.ctl .chk,#rules button,#labnote){font-size:16px!important}html[data-big] .ctl .chk{grid-column:1/-1}}
+@media(max-width:1039px){html[data-big] .reading #lesson{max-height:none}}
+html.contrast{--bg:light-dark(#fff,#000);--bg2:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--soft:light-dark(#2b2b2b,#e6e6e6);--rule:light-dark(#595959,#a6a6a6);--card:light-dark(#fff,#000);--solid:light-dark(#fff,#000);--accent:light-dark(#0b3fae,#1f57d6);--tint:light-dark(#e8efff,#14234a)}
+html.contrast #top{background:var(--solid);border-bottom:2px solid var(--ink)}
+html.contrast :is(.card,.white,#lesson,#mapcard,.btn,.half,#guide li,.opt:not(.yes,.no),.rules button,.proto>div,.plan>div,.try,select,#topic,#info .now,.chips button,#cam button,#fold){outline:2px solid var(--ink);outline-offset:-2px}
+html.contrast :focus-visible{outline:4px solid light-dark(#b00020,#ffd400)!important;outline-offset:2px!important}html.contrast .ctl output{color:var(--ink)}
+</style>
+</head>
+<body>
+<button id="skip" class="btn on">Skip to content</button>
+<div id="top" hidden><a id="brand" href="#main">Smart office IoT</a>
+<nav id="sections" aria-label="Sections" style="margin:0"><a href="#learn">Lessons</a><a href="#lab">Office simulator</a><a href="#protocols">Protocols</a><a href="#plan">What to build first</a><a href="#test">Final test</a><a href="#office3d" id="nav3">3D office</a><i id="ind"></i></nav>
+<a href="#guide">How to use</a><button id="swap"></button><button id="aid" aria-expanded="false" aria-controls="help"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 8.500l8 1.500 8-1.500M12 10v5M12 15l-4 7M12 15l4 7"/></svg><span>Voice and access</span></button></div>
+<main id="language"><h1><span lang="th">เลือกภาษา</span><br><span lang="en">Choose your language</span></h1><div class="halves">
+<a class="half" lang="th" data-lang="th" href="#guide"><span class="rings" style="--c:var(--accent)"><i></i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M4 24h40M24 4c14 13 14 27 0 40-14-13-14-27 0-40z"/></svg></span><b>ไทย</b>เรียนเป็นภาษาไทย</a>
+<a class="half" lang="en" data-lang="en" href="#guide"><span class="rings" style="--c:var(--accent)"><i></i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M4 24h40M24 4c14 13 14 27 0 40-14-13-14-27 0-40z"/></svg></span><b>English</b>Learn in English</a></div></main>
+<section id="guide" hidden><h1>How to use this course</h1><p class="lead">Five easy steps. You can stop and come back; this browser remembers your place.</p>
+<ol><li style="--c:var(--red)"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="var(--red)" stroke="var(--ink)" stroke-width="6"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M42 62s15-15 15-26a15 15 0 0 0-30 0c0 11 15 26 15 26z"/><circle cx="42" cy="36" r="4"/></g></svg><h2>Pick a stop</h2><p>Tap any circle on the map.</p></li><li style="--c:var(--blue)"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="var(--blue)" stroke="var(--ink)" stroke-width="6"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M27 43l11 11 20-24"/></g></svg><h2>Read and answer</h2><p>A right answer completes the stop.</p></li><li style="--c:var(--amber)"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="var(--amber)" stroke="var(--ink)" stroke-width="6"/><g fill="none" stroke="#16233f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 32h36M24 52h36"/><circle cx="50" cy="32" r="6" fill="var(--amber)"/><circle cx="34" cy="52" r="6" fill="var(--amber)"/></g></svg><h2>Try the office</h2><p>Move the controls and watch it respond.</p></li><li style="--c:var(--green)"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="var(--green)" stroke="var(--ink)" stroke-width="6"/><g fill="none" stroke="#16233f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M29 24h26v36H29zM36 35h12M36 45h12"/></g></svg><h2>Take the test</h2><p>Ten questions, with the reason for each.</p></li><li style="--c:var(--red)"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="var(--red)" stroke="var(--ink)" stroke-width="6"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M42 23l17 9.500v19L42 61l-17-9.500v-19zM25 32.500l17 9.500 17-9.500M42 42v19"/></g></svg><h2>Enter the 3D office</h2><p>It opens when you finish the test.</p></li></ol>
+<a class="big" href="#main">Start learning</a></section>
+<div id="mainview" hidden>
+<header id="main">
+<h1>Learn how a smart office works</h1>
+<p class="lead">Four lines, 20 solutions, one platform. Pick a station, see how it senses and responds, then answer its question to complete the stop.</p>
+</header>
+<main>
+<section id="learn">
+<div id="mapcard"><div id="map" role="group" aria-label="Map of 20 lessons"></div><div class="prog"><i id="progbar"></i></div><p id="progress" role="status" style="margin-top:8px;font-weight:600"></p></div>
+<article id="lesson" tabindex="-1" aria-label="Lesson"></article>
+</section>
+
+<section id="lab">
+<h2>Run the office yourself</h2>
+<p class="lead">Change what the sensors see. The platform checks its rules and the office responds. Rules that are firing turn blue.</p>
+<div class="row presets" id="presets"></div>
+<div class="seg" id="labtabs" role="group" aria-label="Simulator view"><button data-v="ctl">Controls</button><button data-v="read">Readings</button><button data-v="rules">Rules</button></div>
+<div class="labgrid">
+<div class="white"><div id="scene"></div><div class="rooms"><span>Open office</span><span>Meeting</span><span>Pantry</span></div><dl class="read" id="read"></dl></div>
+<div class="white ctl">
+<label for="hour">Time <output id="o-hour"></output><input type="range" id="hour" min="6" max="22"></label>
+<label for="people">People in open office <output id="o-people"></output><input type="range" id="people" min="0" max="12"></label>
+<label for="sun">Sunlight on the window <output id="o-sun"></output><input type="range" id="sun" min="0" max="100" step="5"></label>
+<label for="room">Meeting room<select id="room"><option value="free">Free</option><option value="soon">Booked, starting soon</option><option value="used">Booked and in use</option><option value="noshow">Booked, but nobody came</option></select></label>
+<label class="chk"><input type="checkbox" id="leak">Water under the pantry sink</label>
+<label class="chk"><input type="checkbox" id="fault">Air-conditioning motor vibrating</label>
+</div></div>
+<ul class="rules" id="rules"></ul>
+<p id="labnote" style="margin-top:16px;font-size:14px">The numbers come from a simplified teaching model, not a building design calculation.</p>
+</section>
+
+<section id="protocols">
+<h2>Five ways devices talk</h2>
+<p class="lead">A gateway translates between these, so lighting, air-conditioning and booking can share one platform.</p>
+<div class="proto" id="protos"></div>
+<div class="try">
+<div><h3>Try MQTT topic filters</h3>
+<p style="margin:8px 0 14px">A subscriber asks for topics by pattern. <code>+</code> matches exactly one level. <code>#</code> matches everything below and must come last.</p>
+<label for="topic"><b>Subscribe to</b><input id="topic" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120"></label>
+<div class="row" id="filters"></div><p id="topicmsg" role="status" style="margin-top:12px;font-weight:600"></p></div>
+<ul id="topics"></ul>
+</div>
+</section>
+
+<section id="plan">
+<h2>Start with what pays back everywhere</h2>
+<p class="lead">Suggested order for a new office, with relative cost. Occupancy sensors come early because lighting, air-conditioning and booking all use them.</p>
+<div class="plan" id="planlist"></div>
+<p class="lead">Settle four things at design stage: cybersecurity, employee privacy, a separate network for devices, and compatibility with the existing building systems.</p>
+</section>
+
+<section id="test">
+<h2>Final test</h2>
+<p class="lead">Ten questions drawn from all the lessons and protocols. <span>Finish the test to open the 3D office.</span></p>
+<div class="card" id="quiz"></div>
+</section>
+</main>
+</div>
+<main id="office" hidden><div id="stage"><div id="marks"></div>
+<div class="chips" id="filter3" role="group" aria-label="Systems shown"></div>
+<div id="cam"><button data-c="left" aria-label="Turn left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10h-3M8 5L4 9l4 4"/></svg></button><button data-c="right" aria-label="Turn right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9H9a5 5 0 0 0 0 10h3M16 5l4 4-4 4"/></svg></button><button data-c="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button data-c="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button data-c="pause" id="pause"></button></div>
+<div class="chips presets" id="presets3" role="group" aria-label="Situations"></div>
+<button id="fold" aria-controls="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span></span></button>
+<div id="msg3" role="status"></div></div>
+<aside id="info" aria-live="polite"></aside></main>
+
+<aside id="help" aria-labelledby="helph" hidden><div>
+<div class="hh"><h2 id="helph">Voice and access</h2><button class="btn" id="shut">Close</button></div>
+<form id="cmd"><button type="button" class="btn on" id="mic" aria-label="Speak a command" aria-pressed="false" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.500 3.500 0 0 0 3.500-3.500v-6a3.500 3.500 0 0 0-7 0v6A3.500 3.500 0 0 0 12 15zM5 11a7 7 0 0 0 14 0M12 18v4"/></svg></button><input id="say" aria-label="Command" autocomplete="off" maxlength="120" enterkeyhint="go"><button class="btn">Go</button></form>
+<p id="heard" role="status"></p>
+<p id="hint">Say or type what a button says, or try: next, lesson 5, answer 2, 5 people, read this page.</p>
+<div id="more"><button class="btn" id="read-page" style="width:100%"></button>
+<div id="sizes" role="group" aria-label="Text size"><span>Text size</span><button class="btn" data-z="0">A</button><button class="btn" data-z="1" style="font-size:19px">A</button><button class="btn" data-z="2" style="font-size:23px">A</button></div>
+<label class="chk"><input type="checkbox" id="contrast">High contrast</label>
+<label class="chk"><input type="checkbox" id="calm">Less movement</label></div></div></aside>
+
+<script src="th.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+// Fixed page text is English in the HTML; keep each node's original so either language can be painted.
+const FIX=[];for(const root of ['skip','top','guide','mainview','office','help']){const w=document.createTreeWalker($(root),4);while(w.nextNode()){const s=w.currentNode.nodeValue.trim();if(s)FIX.push([w.currentNode,w.currentNode.nodeValue,s])}}
+const ARIA=[...document.querySelectorAll('#top [aria-label],#help [aria-label],#mainview [aria-label],#office [aria-label]')].map(e=>[e,e.getAttribute('aria-label')]);
+let S;
+function t(s,...a){let o=s;if(S.lang==='th'){o=TH.s[s];if(o==null){if(/[a-z]{2}/i.test(s))console.warn('No Thai text for:',s);o=s}}return o.replace(/\{(\d)\}/g,(_,i)=>a[i])}
+const LINES=[['Workplace','var(--red)','#16233f'],['Environment','var(--blue)','#fff'],['Facilities','var(--amber)','#16233f'],['Security','var(--green)','#16233f']];
+// [label, title, what, sense, send, decide, act, design tip, question, [right, wrong, wrong], why]
+const L_EN=[
+['Desk booking','Smart workstation booking','Employees reserve a desk in an app and see which desks are really free.','A sensor under the desk or overhead detects whether someone is there.','A low-power wireless message goes to the gateway, then to the platform.','The platform compares the booking with actual presence.','The app and floor plan update, and unused desks go back into the pool.','A person sitting still can look absent to a motion sensor. Add a delay before releasing a desk.','Why combine bookings with a desk sensor?',['Bookings show intent; the sensor shows actual use','The sensor replaces the booking app','Bookings cannot be stored without a sensor'],'People book and do not come, or sit down without booking. You need both signals to know what is free.'],
+['Meeting rooms','Smart meeting room booking','Panels at the door show and take bookings, and unused bookings cancel themselves.','A presence sensor or a check-in on the door panel.','The panel talks to the calendar through an API.','If nobody arrives within the grace period, the booking counts as a no-show.','The room is released and the panel shows it as free.','Agree the grace period with staff first. Too short, and late arrivals lose their room.','What is the grace period for?',['Giving people time to arrive before the room is released','Letting the projector cool down','Extending every meeting automatically'],'The rule waits a set time for presence. Only then does it release the room.'],
+['Wayfinding','Interactive digital wayfinding','Live floor plans show free rooms, desks and facilities.','It uses data from desk, room and occupancy sensors that already exist.','The platform sends updates to screens and phones.','Each space is marked free, booked or in use.','The map changes and shows the route to the chosen space.','Show when data was last updated, so a failed sensor is not mistaken for a free room.','Where does wayfinding get its live data?',['From sensors and bookings already on the platform','From a new sensor inside each screen','From staff updating the map by hand'],'This is the benefit of one platform: data collected once serves several solutions.'],
+['Lockers','Smart personal lockers','Lockers open by phone or employee card and are assigned automatically.','The lock reports whether it is open or closed, and a reader identifies the user.','Lock controllers connect to the platform over the network.','The platform checks identity and picks an available locker.','The lock opens, and the locker is released when the user finishes.','Plan for a power or network failure: someone needs an authorised way to open a locker.','What makes automatic allocation possible?',['Knowing which lockers are free and who is asking','Giving each person a permanent key','Leaving empty lockers unlocked'],'Status plus identity lets the system hand out any free locker and take it back later.'],
+['Room AV','Intelligent meeting room AV','One touch starts the meeting, and the camera follows whoever is speaking.','Presence sensors, microphones and the camera detect people and speech.','AV equipment is controlled over the room network or an API.','Someone has entered a booked room, so the meeting can be prepared.','The display wakes, the call is ready and the camera frames the speaker.','Keep a simple manual control. A meeting should never wait for the automation.','What should happen when a booked room becomes occupied?',['The display and call equipment get ready','The door locks until the host arrives','The recording starts without telling anyone'],'Occupancy triggers equipment. Recording people without notice would be a privacy problem.'],
+
+['Lighting','Smart lighting control','Lights dim or switch according to people and daylight.','Occupancy sensors and light-level sensors in the ceiling.','DALI-2 carries commands to each light fitting; KNX is often used for wall controls.','If the zone is occupied, add only the light that daylight does not provide.','Fittings dim up, dim down or switch off.','Dim gradually. Sudden changes as clouds pass are distracting.','It is a bright day and the zone is occupied. What should the lights do?',['Dim, because daylight provides part of the light','Go to full power, because people are present','Switch off across the whole building'],'This is daylight harvesting: electric light tops up natural light to the target level.'],
+['Daily light','Human-centric lighting','Brightness and colour temperature change through the working day.','The clock provides the time, and light sensors check the result.','DALI-2 can control tunable-white fittings.','A schedule sets cooler light by day and warmer light towards evening.','Fittings blend warm and cool LEDs.','Let people override it locally. Comfort differs from person to person.','What does a lower colour temperature, such as 3000 K, look like?',['Warmer and more yellow','Cooler and more blue','The same colour but dimmer'],'The scale runs against intuition: a lower kelvin number means warmer-looking light.'],
+['Air-conditioning','Smart air-conditioning','Temperature and airflow follow the people in each zone.','Temperature, humidity and occupancy sensors in each zone.','BACnet links controllers, air-handling units and the building management system.','The controller compares the reading with the target for an occupied or empty zone.','Dampers, valves and fan speeds adjust.','Use a wider temperature range for empty zones and pre-cool before people arrive.','Why divide the office into zones?',['Occupied areas get comfort while empty ones use less energy','Each zone needs its own building management system','It removes the need for temperature sensors'],'With one zone, a single late worker would cool the whole floor.'],
+['Air quality','Indoor air quality monitoring','CO₂, fine particles, vapours, temperature and humidity are measured live.','CO₂, PM2.5 and TVOC sensors at breathing height.','MQTT suits these small, regular readings.','Rising CO₂ suggests too little fresh air for the number of people.','Ventilation increases and the dashboard shows the trend.','CO₂ sensors drift, so schedule calibration. Keep them away from doors and vents.','CO₂ climbs steadily in a full room. What is the best response?',['Bring in more fresh air','Lower the temperature only','Dim the lights'],'People breathe out CO₂. Cooling recirculated air does not remove it; fresh air dilutes it.'],
+['Blinds','Automated window blinds','Blinds move with sunlight, glare, temperature and time.','A light sensor on the façade, plus indoor temperature.','KNX is widely used for blinds and shading.','Strong direct sun means glare and extra heat.','Roller blinds unroll to cut the glare, and the lights adjust to match.','Limit how often blinds move. Constant motion annoys people and wears out motors.','Why should blinds and lighting share data?',['Lowering blinds cuts daylight, so lights may need to rise','Blinds take their power from the lights','They must always move at the same moment'],'Without coordination, two systems can work against each other.'],
+
+['Energy','Smart energy monitoring','Electricity use is tracked by department, floor and system.','Meters on distribution boards and circuits.','Meters often use Modbus or BACnet through a gateway.','The platform compares use with a normal baseline.','Dashboards and alerts show unusual use.','Meter lighting, cooling and sockets separately. One main meter cannot show the cause.','Energy use at 2 am is high. Which data helps most?',['Separate readings for each circuit or system','The total on last month’s bill','The number of desks'],'Sub-metering shows where power goes, so you can find what was left running.'],
+['Power sockets','Smart power sockets','Sockets measure equipment and switch selected devices off after hours.','A power meter inside each socket.','A wireless mesh or Wi-Fi link reports to the gateway.','It is after hours, the area is empty and the device is on the non-essential list.','The relay in the socket cuts power.','Never put fridges, servers, network or safety equipment on the switch-off list.','Which device is a good choice for automatic switch-off?',['A shared display screen','The pantry fridge','A network switch'],'A display can lose power safely. Fridges and network equipment must stay on.'],
+['Pantry','Smart pantry management','Coffee, water, stock and appliance service needs are tracked.','Weight sensors, counters or data from the coffee machine.','Appliances may report through their maker’s cloud API.','Stock falls below its reorder level, or a service is due.','The pantry team gets a refill or maintenance task.','Set the reorder level to cover delivery time, not just to say it is empty.','When should a coffee refill alert be sent?',['Before stock runs out, allowing for delivery time','When the last cup is served','Every hour, whatever the level'],'A useful threshold leaves enough time to act. Too many alerts get ignored.'],
+['Waste','Smart waste management','Bins report how full they are, and recycling is measured.','An ultrasonic or optical sensor in the lid measures distance to the waste.','LoRaWAN or another low-power network suits battery sensors.','Fill level passes the collection threshold.','Cleaning staff get a notice for the bins that need emptying.','Battery life depends on how often a sensor reports. A few readings an hour is plenty.','How does a lid sensor work out fill level?',['It measures the distance to the top of the waste','It counts how often staff pass','It weighs the whole room'],'The shorter the distance from lid to waste, the fuller the bin.'],
+['Water leaks','Smart water leakage detection','Sensors under cabinets, dispensers and pipes raise an alarm.','Water bridges two contacts or a sensing cable.','The alert is sent at once, not at the next scheduled report.','Wet contacts mean a leak.','The facility manager is alerted, and a valve can shut off the water.','Test the sensor and the valve regularly. A valve that never moves can seize.','What limits damage when a leak starts at night?',['An automatic shut-off valve','A weekly leak report','A larger pantry cabinet'],'An alert still needs someone to respond. The valve acts straight away.'],
+
+['Access','Smart access control','Doors open by phone or card, with permissions managed centrally.','A reader receives the credential.','An encrypted link connects the reader to the door controller.','The controller checks who it is, which door and what time.','The door unlocks, and the event is logged.','Doors on escape routes must always let people out, even without power or network.','An employee leaves the company. What is the advantage of central permissions?',['One change removes access to every door','All the locks must be replaced','The card keeps working until it expires'],'Revoking a credential centrally takes effect across the building.'],
+['Visitors','Smart visitor management','Visitors register, get a QR pass, and the host is told they have arrived.','A scanner reads the QR code.','An API links the visitor system to calendar, messaging and access control.','The pass is checked against the visit date and host.','The host is notified and limited, temporary access is given.','Collect only the visitor data you need, and delete it after a set period.','What access should a visitor pass give?',['Only the areas and time needed for the visit','The same access as the host','All doors for one year'],'This is least privilege: give the minimum access for the shortest useful time.'],
+['Occupancy','Smart occupancy analytics','Anonymous counts show how space is really used.','People counters at entrances and zones, using infrared, radar or on-device imaging.','Sensors send counts, not images or names.','Counts become patterns by hour, day and zone.','Heatmaps guide layout, cleaning and cooling.','Avoid reporting on very small groups. A count of one at a known desk can identify a person.','Which approach best protects privacy?',['Process on the device and send only counts','Store video and blur it later','Track each phone by its owner’s name'],'Data that is never collected cannot leak. Counts are enough for planning space.'],
+['Maintenance','Predictive maintenance','Equipment is watched so faults are found before a breakdown.','Vibration, temperature and current sensors on motors and pumps.','A local gateway can process fast vibration data and send only results.','Readings move away from the machine’s normal pattern.','A maintenance task is created with the evidence attached.','Record normal behaviour first. Without a baseline there is nothing to compare.','How is predictive maintenance different from scheduled servicing?',['It acts on the equipment’s actual condition','It happens on the same date every month','It waits until the machine stops'],'Scheduled servicing follows the calendar. Predictive maintenance follows measured condition.'],
+['Digital twin','Smart office digital twin','A 3D model of the office is connected to live device data.','It gathers data from every other system.','The platform links each device to its place in the model.','The twin shows current state and can test “what if” changes.','Managers find problems by location and plan changes.','A twin is only as good as its device list. Build naming and data quality first.','What makes a 3D model a digital twin?',['It is linked to live data from the real office','It has realistic furniture and lighting','It is printed at full scale'],'Without a live link it is only a model. The connection makes it a twin.']];
+const P_EN=[
+['BACnet','The common language of building management: air-conditioning, plant and meters. Each device exposes objects with properties that others can read or write.','analog-input,3 present-value = 23.5','Which protocol is most associated with air-conditioning and building management systems?',['BACnet','DALI-2','MQTT'],'BACnet was designed for building automation and control.'],
+['MQTT','Lightweight publish and subscribe messaging. Sensors publish to a broker, and any number of subscribers receive the data.','office/f1/zone2/co2  →  {"ppm": 742}','In MQTT, what sits between publishers and subscribers?',['A broker','A light fitting','A spreadsheet'],'Devices never talk to each other directly. The broker passes each message on.'],
+['KNX','A wired or wireless bus for lighting, blinds and room controls. Devices work together without a central controller.','group address 1/2/3 = on','What is a strength of KNX?',['Devices can work together without a central controller','It only works through the cloud','It carries video from cameras'],'Logic sits in the devices, so a wall switch still works if a server is down.'],
+['DALI-2','A two-wire standard just for lighting. One line can address up to 64 light drivers individually or in groups.','address 12, level 180 of 254','Which protocol is made specifically to control light fittings?',['DALI-2','BACnet','HTTPS'],'DALI stands for Digital Addressable Lighting Interface.'],
+['API','How software systems connect: calendars, visitor systems, supplier clouds. Usually web requests carrying JSON.','GET /rooms/4/bookings?date=today','How would a room panel usually read a company calendar?',['Through an API','Over the DALI-2 line','With a leak sensor'],'Calendars are software services, and an API is how other software reads them.']];
+const TOPICS=['office/f1/zone1/co2','office/f1/zone1/temperature','office/f1/zone2/co2','office/f2/zone1/co2','office/f2/pantry/leak','office/f2/room4/occupancy'];
+const POS='1202011020121002101220121'; // where the right answer sits, per question
+let L=L_EN,P=P_EN,Q;
+function build(){const th=S.lang==='th';L=th?TH.L:L_EN;P=th?TH.P:P_EN;
+Q=[...L.map((l,i)=>({q:l[8],o:l[9],why:l[10],s:i})),...P.map(p=>({q:p[3],o:p[4],why:p[5],s:-1}))];
+Q.forEach((q,i)=>{const [r,...w]=q.o;q.a=+POS[i];w.splice(q.a,0,r);q.o=w})}
+
+const DEF={hour:14,people:8,sun:85,room:'soon',leak:false,fault:false};
+const PRE={'Morning arrival':{hour:8,people:3,sun:30,room:'soon'},'Afternoon sun':DEF,'Full house':{hour:11,people:12,sun:40,room:'used'},'No-show meeting':{hour:15,people:6,sun:50,room:'noshow'},'Pantry leak':{hour:21,people:0,sun:0,room:'free',leak:true},'Motor fault':{hour:10,people:7,sun:55,room:'free',fault:true},'Office closed':{hour:20,people:0,sun:0,room:'free'}};
+S={pg:0,lang:'',tested:false,done:{},cur:8,sim:{...DEF},topic:'office/+/+/co2',quiz:null};
+
+function simulate(i){
+  const occ=i.people>0,blind=i.sun>65?70:0,day=i.sun*(1-blind/100);
+  const fan=occ?Math.min(100,Math.max(30,Math.ceil(30*i.people/3.8))):10;
+  return{occ,blind,light:occ?Math.round(Math.max(20,100-day)):0,kelvin:i.hour<15?5000:i.hour<18?4000:3000,fan,
+    co2:Math.round((420+(occ?30*i.people/(fan/100):0))/10)*10,sockets:occ||(i.hour>=8&&i.hour<19),
+    room:i.room==='soon'||i.room==='used',valve:!i.leak}}
+function matches(f,t){
+  const a=f.split('/'),b=t.split('/');
+  for(let i=0;i<a.length;i++){if(a[i]==='#')return true;if(i>=b.length||(a[i]!=='+'&&a[i]!==b[i]))return false}
+  return a.length===b.length}
+function validFilter(f){const a=f.split('/');return f!==''&&a.every((p,i)=>p==='+'||(p==='#'?i===a.length-1:!/[+#]/.test(p)))}
+console.assert(matches('office/+/+/co2',TOPICS[0])&&!matches('office/+',TOPICS[0])&&matches('office/#',TOPICS[4])&&!validFilter('a/#/b')&&!validFilter('a+/b'),'MQTT filter check');
+console.assert(simulate({...DEF,people:12}).co2<=800&&simulate({...DEF,people:0}).light===0&&!simulate({...DEF,people:0,hour:20}).sockets,'simulator check');
+
+function save(){try{localStorage.setItem('iot-lessons',JSON.stringify({done:S.done,cur:S.cur,sim:S.sim,topic:S.topic,pg:S.pg,lang:S.lang,tested:S.tested,fold:S.fold,big:S.big,contrast:S.contrast,calm:S.calm}))}catch{}}
+const tag=n=>`<span class="tag" style="background:${LINES[n][1]};color:${LINES[n][2]}">${t(LINES[n][0])}</span>`;
+const opts=(q,pick)=>q.o.map((o,i)=>`<button class="opt ${pick==null?'':i===q.a?'yes':i===pick?'no':''}" data-o="${i}" ${pick==null?'':'disabled'}>${o}</button>`).join('')+(pick==null?'':`<p class="why" role="status"><b>${t(pick===q.a?'Correct.':'Not quite.')}</b> ${q.why}</p>`);
+
+const ICON=['M3 8h18M5 8v11M19 8v11M9 13h10','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4','M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12zM12 11.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z','M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4','M3 6h12v12H3zM15 10l6-3v10l-6-3','M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c.8.8 1 1.500 1 2.500h6c0-1 .2-1.700 1-2.500A6 6 0 0 0 12 3z','M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2','M12 2v20M3.500 7l17 10M20.500 7l-17 10','M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3','M4 4h16M5 8h14M5 12h14M5 16h14M12 16v4','M13 2L5 14h6l-1 8 8-12h-6z','M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4','M5 8h12v7a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM17 10h1.500a2.500 2.500 0 0 1 0 5H17M9 2v3M13 2v3','M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13','M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z','M6 21V3h12v18M3 21h18M14 12v1','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.500-6 8-6s8 2 8 6','M5 20v-9M12 20V4M19 20v-6','M4 17a8 8 0 1 1 16 0M12 17l4-5','M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10'];
+const STEP=['M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM8 16a6 6 0 0 1 0-8M16 8a6 6 0 0 1 0 8M5 19A10 10 0 0 1 5 5M19 5a10 10 0 0 1 0 14','M4 12h15M13 6l6 6-6 6','M9 3a4 4 0 0 0-4 5 4 4 0 0 0 0 7 4 4 0 0 0 7 3V5a3 3 0 0 0-3-2zM12 6a3.500 3.500 0 0 1 7 1 4 4 0 0 1 0 8 4 4 0 0 1-7 3','M13 2L5 14h6l-1 8 8-12h-6z'];
+const icon=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+/* map */
+function paintMap(){$('map').innerHTML='<svg aria-hidden="true"></svg><div id="hub">'+t('Smart office platform')+'</div>'+LINES.map((l,n)=>`<div class="line" style="background:${l[1]};color:${l[2]}">${t(l[0])}</div>`).join('')+L.map((l,i)=>`<button class="stop" data-s="${i}"><i></i><span>${l[0]}</span></button>`).join('')}
+function draw(){
+  if(!$('map').clientWidth)return;
+  const w=$('map').clientWidth,narrow=w<560,cols=narrow?2:4,cw=w/cols,cx=w/2,pitch=54,block=5*pitch+56,top=112;
+  const svg=$('map').querySelector('svg');let d='';
+  $('hub').style.left=cx+'px';
+  LINES.forEach((l,n)=>{
+    const c=n%cols,r=narrow?n>>1:0,x=c*cw+(narrow?27:13),y0=top+r*block,end=y0+44+4*pitch+24;
+    // On phones the lower two lines run beside the upper two before reaching their own stops.
+    const run=r?x-18:x,sx=cx+(narrow?[-14,38,-38,14][n]:(n-1.5)*26),order=narrow?(r?0:1):(n===0||n===3?0:1),yb=62+order*18;
+    const dx=run-sx,k=Math.min(10,Math.abs(dx)/2),g=Math.sign(dx);
+    d+=`<path pathLength="1" stroke="${l[1]}" d="M${sx} 40V${yb-k}l${g*k} ${k}H${run-g*k}l${g*k} ${k}${r?`V${y0-24}l18 18`:''}V${end}"/>`;
+    const t=$('map').querySelectorAll('.line')[n];t.style.left=x-13+'px';t.style.top=y0-6+'px';
+    for(let j=0;j<5;j++){const b=$('map').querySelector(`[data-s="${n*5+j}"]`);b.style.left=x-13+'px';b.style.top=y0+20+j*pitch+'px';b.style.width=cw-(narrow?18:6)+'px'}
+  });
+  svg.innerHTML=d;$('map').style.height=top+(narrow?2:1)*block-20+'px'}
+const mapRO=new ResizeObserver(draw);
+function marks(){
+  document.querySelectorAll('.stop').forEach((b,i)=>{b.classList.toggle('done',!!S.done[i]);i===S.cur?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current');b.setAttribute('aria-label',S.done[i]?t('{0}, completed',L[i][1]):L[i][1])});
+  const n=Object.keys(S.done).length;$('progbar').style.cssText=`width:${n*5}%;--w:${n?2000/n:100}%`;$('progress').textContent=n===20?t('All 20 stops complete. You are ready for the final test.'):t('{0} of 20 stops complete',n)}
+// Each lesson is three pages: what it does, how it works, a question.
+let pick=null;
+function lesson(dir){
+  const i=S.cur,l=L[i],n=i/5|0,el=$('lesson'),old=dir&&el.querySelector('.pg:not(.ghost)'),y=old?[old.offsetTop,old.offsetHeight]:0;
+  const body=S.pg===0?`<span class="rings" style="--c:${LINES[n][1]};color:${LINES[n][2]}"><i></i>${icon(ICON[i])}</span><h2>${l[1]}</h2><p>${l[2]}</p><p class="tip"><b>${t('Design tip.')}</b> ${l[7]}</p>`
+    :S.pg===1?`<h2>${t('How it works')}</h2><ol class="flow" style="--c:${LINES[n][1]};--k:${LINES[n][2]}">${['Sense','Send','Decide','Act'].map((s,j)=>`<li style="--i:${j}">${icon(STEP[j])}<b>${t(s)}</b>${l[3+j]}</li>`).join('')}</ol>`
+    :`<h3>${l[8]}</h3>${opts(Q[i],pick)}${pick!=null&&pick!==Q[i].a?`<div class="row" style="margin-top:12px"><button class="btn" data-go="again">${t('Try again')}</button></div>`:''}`;
+  el.innerHTML=`<div class="lh"><a class="back" href="#learn">${icon('M15 5l-7 7 7 7')}${t('Map')}</a>${tag(n)}<span aria-label="${t('Stop {0} of 20',i+1)}">${i+1}/20</span></div><div class="pg ${dir>0?'fromR':dir<0?'fromL':''}">${body}</div><div class="lf"><button class="btn" data-n="-1">${t('Previous')}</button><div class="dots">${[0,1,2].map(k=>`<button data-p="${k}" aria-label="${t('Page {0} of 3',k+1)}" ${k===S.pg?'aria-current="page"':''}><i></i></button>`).join('')}</div><button class="btn on" data-n="1">${t(S.pg===2?'Next stop':'Next')}</button></div>`;
+  if(old&&!calm.matches){const g=old.cloneNode(true);g.className='pg ghost '+(dir>0?'outL':'outR');g.inert=true;g.style.cssText=`top:${y[0]}px;height:${y[1]}px`;g.onanimationend=e=>{if(e.target===g)g.remove()};el.append(g)}}
+const calmOS=matchMedia('(prefers-reduced-motion:reduce)'),calm={get matches(){return calmOS.matches||!!S.calm}};
+function turn(stop,pg,dir){if(stop!==S.cur)pick=null;S.cur=stop;S.pg=pg;lesson(dir);marks();save();$('lesson').focus({preventScroll:true})}
+function step(d){const p=S.pg+d;p>2?turn((S.cur+1)%20,0,1):p<0?turn((S.cur+19)%20,2,-1):turn(S.cur,p,d)}
+function go(i,jump){turn(i,0,i<S.cur?-1:1);if(jump)location.hash='lesson'}
+$('map').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)go(+b.dataset.s,true)});
+$('lesson').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.o){pick=+b.dataset.o;if(pick===Q[S.cur].a)S.done[S.cur]=1;lesson();marks();save();$('lesson').focus({preventScroll:true})}
+  else if(b.dataset.go){pick=null;lesson();$('lesson').querySelector('.opt').focus()}
+  else if(b.dataset.p)turn(S.cur,+b.dataset.p,+b.dataset.p<S.pg?-1:1);
+  else step(+b.dataset.n)});
+$('lesson').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+let touch=null;
+$('lesson').addEventListener('touchstart',e=>{touch=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+$('lesson').addEventListener('touchend',e=>{if(!touch)return;const x=e.changedTouches[0].clientX-touch[0],y=e.changedTouches[0].clientY-touch[1];touch=null;if(Math.abs(x)>60&&Math.abs(x)>2*Math.abs(y))step(x<0?1:-1)});
+
+/* simulator */
+const RULES=[
+[5,'Someone is in the zone','Lights come on, topped up by daylight',(i,o)=>o.occ],
+[8,'CO₂ would pass 800 ppm','Ventilation speeds up',(i,o)=>o.fan>30],
+[9,'Sunlight is above 65%','Blinds lower to cut glare',(i,o)=>o.blind>0],
+[4,'A meeting is about to start or in use','Room lights, screen and cooling are ready',(i,o)=>o.room],
+[1,'Booked, but nobody came','Room is released after the grace period',i=>i.room==='noshow'],
+[11,'After hours and nobody here','Non-essential sockets switch off',(i,o)=>!o.sockets],
+[14,'Water detected in the pantry','Valve closes and the manager is alerted',i=>i.leak],
+[18,'Motor vibration is abnormal','A maintenance task is created',i=>i.fault]];
+const IDS=['hour','people','sun','room','leak','fault'];
+function person(x,y,c){return`<circle cx="${x}" cy="${y}" r="8" fill="#8d5b3f"/><path d="M${x-12} ${y+34}V${y+20}q0-10 12-10t12 10v14z" fill="${c}"/>`}
+function scene(i,o){
+  const night=i.hour<7||i.hour>18,sky=night?'#17233f':`color-mix(in srgb,#ffd766 ${i.sun*.6}%,#9fd4f5)`,glow=o.kelvin>=5000?'#eaf4ff':o.kelvin>=4000?'#fff3d6':'#ffdf9e',C=['#e6261f','#0a5cff','#00a05a'];
+  let s=`<rect width="640" height="290" fill="#fff"/><rect width="352" height="262" fill="#d9dbe0"/><rect width="352" height="262" fill="${glow}" opacity="${Math.max(o.light,i.sun*(1-o.blind/100)*.8)/100}"/>`;
+  s+=`<rect x="14" y="52" width="76" height="140" fill="${sky}"/>${!night&&i.sun>10?`<circle cx="60" cy="84" r="16" fill="#ffb400" opacity="${i.sun/100}"/>`:night?'<circle cx="62" cy="80" r="9" fill="#e8ecf5"/>':''}<path d="M14 192v-34h20v-22h22v30h34v26z" fill="#5a6c8c"/>`;
+  const bh=140*o.blind/100;s+=`<rect x="14" y="52" width="76" height="${bh}" fill="#e9e4d8" opacity=".94"/><rect x="12" y="${50+bh}" width="80" height="5" rx="2" fill="#8b95a6"/><rect x="10" y="46" width="84" height="9" rx="4" fill="#f4f5f7" stroke="#8b95a6"/>`;
+  s+='<rect x="14" y="52" width="76" height="140" fill="none" stroke="#16233f" stroke-width="5"/>';
+  for(const x of[120,200,280])s+=`<path d="M${x+22} 0v14" stroke="#16233f" stroke-width="3"/><rect x="${x}" y="14" width="44" height="9" rx="3" fill="${o.light?'#ffb400':'#77797f'}"/>${o.light?`<path d="M${x} 23h44l22 96h-88z" fill="${glow}" opacity="${o.light/130}"/>`:''}`;
+  for(let r=0;r<2;r++)for(let c=0;c<6;c++){const k=r*6+c,x=(r?34:112)+c*(r?50:42),y=r?196:132;if(k<i.people)s+=person(x,y,C[k%3])}
+  s+=`<rect x="98" y="166" width="246" height="8" fill="#16233f"/>`;
+  for(const x of[122,206,290])s+=`<rect x="${x}" y="142" width="34" height="21" rx="2" fill="${o.sockets?'#0a5cff':'#3a3c42'}" stroke="#16233f" stroke-width="3"/>`;
+  s+=`<rect x="12" y="230" width="332" height="9" fill="#16233f"/><path d="M28 239v23M328 239v23" stroke="#16233f" stroke-width="5"/>`;
+  s+=`<rect x="352" width="160" height="262" fill="${o.room?'#fff3d6':'#d9dbe0'}"/><rect x="396" y="14" width="72" height="9" rx="3" fill="${o.room?'#ffb400':'#77797f'}"/><rect x="386" y="70" width="92" height="56" rx="3" fill="${o.room?'#0a5cff':'#3a3c42'}" stroke="#16233f" stroke-width="4"/>`;
+  if(o.room)s+='<path d="M424 84v28l24-14z" fill="#fff"/>';
+  if(i.room==='used')s+=person(392,166,C[0])+person(432,166,C[1])+person(472,166,C[2]);
+  s+=`<rect x="370" y="200" width="124" height="9" fill="#16233f"/><path d="M432 209v53" stroke="#16233f" stroke-width="8"/>`;
+  s+=`<rect x="512" width="128" height="262" fill="#eceef1"/><rect x="528" y="150" width="100" height="112" fill="#fff" stroke="#16233f" stroke-width="4"/><path d="M578 150v112" stroke="#16233f" stroke-width="3"/><path d="M552 150v-26q0-10 12-10t12 10v5" fill="none" stroke="#16233f" stroke-width="6"/><rect x="594" y="112" width="28" height="36" rx="3" fill="#e6261f"/><rect x="600" y="128" width="16" height="16" fill="#fff"/><circle cx="553" cy="206" r="13" fill="${o.valve?'#00a05a':'#e6261f'}"/><path d="${o.valve?'M553 197v18':'M544 206h18'}" stroke="#fff" stroke-width="4"/>`;
+  if(i.leak)s+='<path d="M514 262q8-14 40-12t44 0 40 12z" fill="#0a5cff"/><path d="M553 226q-8 12 0 15 8-3 0-15z" fill="#0a5cff"/>';
+  s+=`<g stroke="#0a5cff" stroke-width="4" fill="none" opacity="${o.fan/100}"><path d="M96 34q8 8 0 16t0 16M184 34q8 8 0 16t0 16M264 34q8 8 0 16t0 16"/></g>`;
+  s+='<path d="M352 0v262M512 0v262" stroke="#16233f" stroke-width="6"/><rect y="262" width="640" height="28" fill="#16233f"/>';
+  if(i.fault)s+='<path d="M331 28l17 30h-34z" fill="#e6261f"/><path d="M331 38v10m0 3v4" stroke="#fff" stroke-width="3"/>';
+  return`<svg viewBox="0 0 640 290" role="img" aria-label="${t('Cross-section of an office: {0} people, lights at {1}%, blinds {2}% down',i.people,o.light,o.blind)}">${s}</svg>`}
+function sim(){
+  const i=S.sim,o=simulate(i);
+  $('o-hour').textContent=String(i.hour).padStart(2,'0')+':00';$('o-people').textContent=i.people;$('o-sun').textContent=i.sun+'%';
+  $('scene').innerHTML=scene(i,o);
+  [['Lights',o.light+'%',o.light],['Light colour',o.light?o.kelvin+' K':t('Off'),o.light?(o.kelvin-2000)/40:0],['Blinds down',o.blind+'%',o.blind],['CO₂',o.co2+' ppm',o.co2/12],['Ventilation',o.fan+'%',o.fan],['Water valve',t(o.valve?'Open':'Closed'),o.valve?100:0]].forEach((r,k)=>{const d=$('read').children[k];d.querySelector('dt').textContent=k===3?r[0]:t(r[0]);d.querySelector('dd').textContent=r[1];d.querySelector('.v').style.cssText=`stroke-dasharray:${(.75*Math.min(100,r[2])).toFixed(1)} 100;opacity:${r[2]?1:0}`});
+  document.querySelectorAll('#rules button').forEach((b,n)=>{const on=RULES[n][3](i,o);b.classList.toggle('on',!!on);b.querySelector('em').textContent=on?t(' (firing)'):''});
+  document.querySelectorAll('.presets button').forEach(b=>{const p={...DEF,leak:false,...PRE[b.dataset.p]};const on=IDS.every(k=>p[k]===i[k]);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  if(o3){o3.update();info()}}
+function fill(){for(const k of IDS){const e=$(k);e.type==='checkbox'?e.checked=S.sim[k]:e.value=S.sim[k]}}
+function labView(v){$('lab').dataset.v=v;$('labtabs').querySelectorAll('button').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+labView('ctl');$('labtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)labView(b.dataset.v)});
+function paintLab(){$('rules').innerHTML=RULES.map(r=>`<li><button data-s="${r[0]}">${icon(ICON[r[0]])}<b>${t(r[1])}<em style="font-style:normal"></em></b><span>${t(r[2])}</span></button></li>`).join('');
+$('presets').innerHTML=$('presets3').innerHTML=Object.keys(PRE).map(k=>`<button class="btn" data-p="${k}">${t(k)}</button>`).join('')}
+$('read').innerHTML='<div><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="t" cx="40" cy="40" r="34" pathLength="100"/><circle class="v" cx="40" cy="40" r="34" pathLength="100"/></svg><dt></dt><dd></dd></div>'.repeat(6);
+$('rules').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.s,true)});
+for(const id of['presets','presets3'])$(id).addEventListener('click',e=>{const p=PRE[e.target.dataset.p];if(p){S.sim={...DEF,...p};fill();sim();save()}});
+IDS.forEach(k=>$(k).addEventListener('input',e=>{const t=e.target;S.sim[k]=t.type==='checkbox'?t.checked:t.type==='range'?+t.value:t.value;sim();save()}));
+
+/* protocols */
+function paintProtos(){$('protos').innerHTML=P.map(p=>`<div><h3>${p[0]}</h3><p>${p[1]}</p><p><code>${p[2]}</code></p></div>`).join('')}
+$('filters').innerHTML=['office/+/+/co2','office/f2/#','office/f1/zone1/+'].map(f=>`<button class="btn"><code>${f}</code></button>`).join('');
+function topic(){
+  const f=S.topic.trim(),ok=validFilter(f),hit=TOPICS.map(t=>ok&&matches(f,t)),n=hit.filter(Boolean).length;
+  $('topics').innerHTML=TOPICS.map((t,i)=>`<li class="${hit[i]?'on':''}"><code>${t}</code></li>`).join('');
+  $('topicmsg').textContent=ok?t('{0} of {1} topics match',n,TOPICS.length):t(f?'Not a valid filter: + and # must fill a whole level, and # must be last.':'Type a filter to see what it matches.')}
+$('topic').addEventListener('input',e=>{S.topic=e.target.value;topic();save()});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.topic=$('topic').value=b.textContent;topic();save()}});
+
+/* plan */
+function paintPlan(){$('planlist').innerHTML=[['High priority',[['Smart lighting','Medium'],['Meeting room booking','Medium'],['Indoor air quality','Low to medium'],['Occupancy sensors','Medium'],['Smart air-conditioning','Medium to high'],['Energy monitoring','Medium'],['Water leakage detection','Low']]],['Medium priority',[['Smart lockers','Medium'],['Automated blinds','Medium to high']]],['Advanced',[['Digital twin','High']]]].map(g=>`<div><h3>${t(g[0])}</h3><ul>${g[1].map(r=>`<li><span>${t(r[0])}</span><span>${t(r[1])}</span></li>`).join('')}</ul></div>`).join('')}
+
+/* final test */
+function start(){const a=Q.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}S.quiz={list:a.slice(0,10),at:0,miss:[],pick:null}}
+function quiz(){
+  const z=S.quiz,el=$('quiz');
+  if(!z){el.innerHTML=`<h3>${t('Ready when you are')}</h3><p style="margin-top:8px">${t('You get the answer and the reason after each question.')}</p><div class="row"><button class="btn on" data-t="start">${t('Start the test')}</button></div>`;return}
+  if(z.at===10){
+    const stops=z.miss.filter(m=>Q[m].s>=0),pr=z.miss.length-stops.length;
+    el.innerHTML=`<p class="score">${10-z.miss.length} / 10</p><p style="margin-top:12px">${t(z.miss.length?'Review what you missed, then try a new set.':'Every answer correct.')}</p><div class="unlock"><p>${t('The 3D office is open. See all 20 systems working together.')}</p><a class="big" href="#office3d">${t('Enter the 3D office')}</a></div><div class="row">${stops.map(m=>`<button class="btn" data-r="${m}">${L[m][0]}</button>`).join('')}${pr?`<a href="#protocols">${t('Review protocols')}</a>`:''}</div><div class="row"><button class="btn on" data-t="start">${t('Take a new test')}</button></div>`;return}
+  const q=Q[z.list[z.at]];
+  el.innerHTML=`<div class="bar"><i style="width:${(z.at+(z.pick!=null))*10}%"></i></div><p>${t('Question {0} of 10',z.at+1)}</p><h3 style="margin:6px 0 14px">${q.q}</h3>${opts(q,z.pick)}${z.pick==null?'':`<div class="row"><button class="btn on" data-t="next">${t(z.at===9?'See result':'Next question')}</button></div>`}`}
+$('quiz').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const z=S.quiz;
+  if(b.dataset.r)return go(+b.dataset.r,true);
+  if(b.dataset.t==='start')start();
+  else if(b.dataset.t==='next'){z.at++;z.pick=null;if(z.at===10){S.tested=true;save();nav3()}}
+  else if(b.dataset.o){z.pick=+b.dataset.o;const id=z.list[z.at];if(z.pick!==Q[id].a)z.miss.push(id)}
+  quiz();if(b.dataset.t){const q=$('quiz');q.classList.remove('fromR');void q.offsetWidth;q.classList.add('fromR')}else $('quiz').classList.remove('fromR');($('quiz').querySelector('[data-t]')||$('quiz').querySelector('.opt')).focus({preventScroll:true})});
+
+/* 3D office, loaded only when it is opened */
+let o3=null,loading=false,sel=-1,line=-1,paused=false,inside=0; // inside: visitors in the 3D office right now
+const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no(Error(src))};document.head.append(s)});
+function active(i,o){return RULES.filter(r=>r[3](i,o)).map(r=>r[0])}
+function view3(){const out=simulate(S.sim);return{sim:S.sim,out:{...out,active:active(S.sim,out)},sel,line,paused,t,label:i=>L[i][0]}}
+function now(k){
+  const i=S.sim,o=simulate(i),free=12-i.people,kw=(1+o.light*.02+o.fan*.04+(o.sockets?1+i.people*.12:0)).toFixed(1),room={free:'Free',soon:'Booked, starting soon',used:'Booked and in use',noshow:'Released after a no-show'}[i.room];
+  return[()=>t('{0} of 12 desks free',free),()=>t(room),()=>t('Showing {0} free desks',free),()=>t('{0} lockers in use',i.people),()=>t(o.room?'Screen and call ready':'Standby'),()=>t('Lights at {0}%',o.light),()=>o.light?t('Colour {0} K',o.kelvin):t('Off'),()=>t(o.occ?'Occupied: comfort cooling':'Empty: energy-saving mode'),()=>t('CO₂ {0} ppm, ventilation {1}%',o.co2,o.fan),()=>t('Blinds {0}% down',o.blind),()=>t('About {0} kW in this model',kw),()=>t(o.sockets?'Sockets on':'Non-essential sockets off'),()=>t('Coffee stock 62% (sample)'),()=>t('Bin 45% full (sample)'),()=>t(i.leak?'Leak found, valve closed':'Dry, valve open'),()=>t(i.hour>=8&&i.hour<19?'Office hours: staff cards work':'After hours: approved staff only'),()=>t(i.room==='soon'?'Pass ready for the next meeting':'No visitor expected'),()=>t('{0} people counted, no names',i.people+(i.room==='used'?4:0)+inside),()=>t(i.fault?'Vibration high, task created':'Motor normal'),()=>t('Showing 20 systems live')][k]()}
+function info(){
+  $('info').innerHTML='<div>'+(sel<0?`<h1>${t('See the IoT system at work')}</h1><p>${t('Drag to turn, pinch or scroll to zoom, and tap a circle to visit a device. Choose a situation to change the whole office.')}</p><p style="margin-top:10px">${t('Coloured dots carry sensor data to the platform. White dots carry commands back.')}</p><div class="row"><button class="btn on" data-d="0">${t('Start the tour')}</button></div>`
+  :`${tag(sel/5|0)}<h2>${L[sel][1]}</h2><p class="now"><span style="font-size:15px;font-weight:600;display:block">${t('Right now')}</span><span id="now3">${now(sel)}</span></p><div class="row"><button class="btn on" data-d="${(sel+1)%20}">${t('Next device')}</button><button class="btn" data-d="-1">${t('Whole office')}</button></div><dl><dt>${t('Sense')}</dt><dd>${L[sel][3]}</dd><dt>${t('Send')}</dt><dd>${L[sel][4]}</dd><dt>${t('Act')}</dt><dd>${L[sel][6]}</dd></dl><p style="margin-top:14px"><a href="#lesson" data-l="${sel}" style="color:inherit;font-weight:600;display:inline-flex;min-height:44px;align-items:center">${t('Open lesson')}</a></p>`)+'</div>'}
+function chips(){$('filter3').innerHTML=['All systems',...LINES.map(l=>l[0])].map((n,i)=>`<button data-f="${i-1}" class="${line===i-1?'on':''}" aria-pressed="${line===i-1}">${t(n)}</button>`).join('');
+  fold();$('pause').innerHTML=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${paused?'M7 4l13 8-13 8z':'M6 4h4v16H6zM14 4h4v16h-4z'}"/></svg>`;$('pause').setAttribute('aria-label',t(paused?'Play animation':'Pause animation'))}
+function fold(){$('office').classList.toggle('folded',!!S.fold);$('fold').setAttribute('aria-expanded',!S.fold);$('fold').lastChild.textContent=t(S.fold?'Show details':'Hide details')}
+$('fold').addEventListener('click',()=>{S.fold=!S.fold;fold();save()});
+function pick3(i){sel=i;if(i>=0&&line>=0&&line!==(i/5|0)){line=-1;chips()}info();$('info').scrollTop=0;if(o3){o3.update();o3.fly(i)}}
+$('info').addEventListener('click',e=>{const b=e.target.closest('[data-d]'),l=e.target.closest('[data-l]');if(b){pick3(+b.dataset.d);$('info').querySelector('[data-d]').focus({preventScroll:true})}if(l)go(+l.dataset.l)});
+$('filter3').addEventListener('click',e=>{const b=e.target.closest('button');if(b){line=+b.dataset.f;chips();pick3(-1)}});
+$('cam').addEventListener('click',e=>{const c=e.target.closest('button')?.dataset.c;if(!c)return;if(c==='pause'){paused=!paused;chips();o3?.update()}else if(o3)({left:()=>o3.turn(-.6),right:()=>o3.turn(.6),in:()=>o3.zoom(.75),out:()=>o3.zoom(1.33)})[c]()});
+$('msg3').addEventListener('click',e=>{if(e.target.closest('button'))open3()});
+async function open3(){
+  info();chips();if(o3)return o3.show();if(loading)return;loading=true;$('msg3').hidden=false;$('msg3').textContent=t('Loading the 3D office…');
+  try{
+    if(!window.THREE)await load('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');
+    if(!THREE.OrbitControls)await load('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js');
+    if(!window.Office3D)await load('office3d.js');
+    o3=Office3D({stage:$('stage'),marks:$('marks'),view:view3,select:pick3,count:n=>{inside=n;if(sel===17)$('now3').textContent=now(17)}});$('msg3').hidden=true;if(!$('office').hidden)o3.show();
+  }catch(e){console.error(e);$('msg3').innerHTML=`<span>${t('The 3D office could not start. Check your connection, or try a browser with WebGL turned on.')}</span><button class="btn">${t('Try again')}</button>`}
+  loading=false}
+
+/* pages: #language (first), #guide, #office3d; any other name is a section of the main page */
+function nav3(){$('nav3').classList.toggle('lock',!S.tested);$('nav3').title=S.tested?'':t('3D office (after the test)')}
+const PAGES=['learn','lab','protocols','plan','test'];let shown='';
+function route(){
+  const h=location.hash.slice(1),v=!h||!S.lang||h==='language'?'language':h==='guide'?'guide':h==='office3d'?'office':'mainview',page=PAGES.includes(h)?h:'learn';
+  if(v==='office'&&!S.tested){location.replace('#test');return}
+  for(const id of['language','guide','mainview','office'])$(id).hidden=id!==v;
+  for(const id of PAGES)$(id).hidden=id!==page;$('main').hidden=page!=='learn';
+  for(const id of['mainview','top'])$(id).classList.toggle('reading',h==='lesson');
+  $('top').hidden=v==='language';document.documentElement.classList.toggle('app',v==='office');
+  const now=v==='mainview'?page:v;if(now!==shown){const e=$(now);e.classList.remove('enter');void e.offsetWidth;e.classList.add('enter');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('enter'),1000);shown=now}
+  scrollTo({top:0,behavior:'instant'});mark(v==='office'?'office3d':v==='mainview'?page:'');
+  // Screen readers follow the focus to the new page. Lessons set their own focus.
+  if(routed&&h!=='lesson'&&!$('help').contains(document.activeElement))toHeading();routed=true;
+  v==='office'?open3():o3?.hide()}
+let routed=false;
+function toHeading(){const e=[...document.querySelectorAll('#language h1,#guide h1,#mainview h1,#mainview h2,#office h1,#office h2,#stage')].find(e=>e.checkVisibility());if(e){e.tabIndex=-1;e.focus({preventScroll:true})}}
+$('skip').onclick=toHeading;
+function mark(id){
+  let cur;document.querySelectorAll('#sections a').forEach(a=>{if(a.hash==='#'+id){cur=a;a.setAttribute('aria-current','page')}else a.removeAttribute('aria-current')});
+  $('ind').style.cssText=cur?`width:${cur.offsetWidth}px;transform:translateX(${cur.offsetLeft}px)`:'width:0';
+  if(cur)$('sections').scrollTo({left:cur.offsetLeft-40,behavior:calm.matches?'auto':'smooth'})}
+const remark=()=>{const a=document.querySelector('#sections [aria-current]');if(a)mark(a.hash.slice(1))};
+addEventListener('resize',remark);document.fonts?.ready.then(remark);addEventListener('hashchange',route);
+function paintAll(){
+  document.documentElement.lang=S.lang||'en';build();
+  FIX.forEach(([n,raw,s])=>n.nodeValue=raw.replace(s,()=>t(s)));ARIA.forEach(([e,s])=>e.setAttribute('aria-label',t(s)));
+  $('swap').textContent=S.lang==='th'?'English':'ไทย';$('swap').lang=S.lang==='th'?'en':'th';
+  paintMap();paintLab();paintProtos();paintPlan();draw();lesson();marks();sim();topic();quiz();nav3();chips();info();remark();access();hear('')}
+function setLang(l){ear?.stop(); // it listens in one language
+  S.lang=l;save();paintAll()}
+$('swap').addEventListener('click',()=>setLang(S.lang==='th'?'en':'th'));
+document.querySelector('.halves').addEventListener('click',e=>{const a=e.target.closest('a');if(a)setLang(a.dataset.lang)});
+
+/* voice and access */
+function access(){
+  const d=document.documentElement;S.big?d.dataset.big=S.big:delete d.dataset.big;
+  d.classList.toggle('contrast',S.contrast??matchMedia('(prefers-contrast:more)').matches);d.classList.toggle('calm',!!S.calm);
+  $('contrast').checked=d.classList.contains('contrast');$('calm').checked=calm.matches;$('calm').disabled=calmOS.matches;
+  $('read-page').textContent=t(reading?'Stop reading':'Read this page aloud');
+  document.querySelectorAll('#sizes button').forEach((b,i)=>{const on=(S.big||0)===i;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',t(['Normal text','Large text','Largest text'][i]))})}
+function set(k,v){S[k]=v;access();save();remark()}
+const hear=s=>$('heard').textContent=s;
+function panel(open){$('help').hidden=!open;$('help').classList.remove('used');$('aid').setAttribute('aria-expanded',open);if(open)$('say').focus();else{ear?.stop();$('aid').focus()}}
+$('aid').onclick=()=>panel($('help').hidden);$('shut').onclick=()=>panel(false);
+$('help').addEventListener('keydown',e=>{if(e.key==='Escape')panel(false)});
+$('sizes').onclick=e=>{const b=e.target.closest('button');if(b)set('big',+b.dataset.z)};
+$('contrast').onchange=e=>set('contrast',e.target.checked);$('calm').onchange=e=>set('calm',e.target.checked);
+
+// Reading aloud: Claude's voice where the page is offered it, else the device's own.
+let voice=null,reading=false;
+function pageLines(){
+  const root=$('lesson').checkVisibility()?$('lesson').querySelector('.pg:not(.ghost)'):[...document.querySelectorAll('main,#guide,#info')].find(e=>e.id!=='office'&&e.checkVisibility()),q='h1,h2,h3,p,li,dt,dd,.opt';
+  let n=0;return[...root.querySelectorAll(q)].filter(e=>e.checkVisibility()&&!e.parentElement.closest(q)).map(e=>((e.matches('.opt')?++n+'. ':'')+e.innerText.replace(/\s+/g,' ').trim()).slice(0,1900)).filter(Boolean)}
+async function readPage(){
+  if(reading)return hush();
+  await ear?.stop();const lines=pageLines(),lang=S.lang||'en';reading=true;access();hear(t('Reading…'));
+  try{
+    if(voice)await voice.speak(lines.map(text=>({text,language:lang})));
+    else{
+      const v=window.speechSynthesis?.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang));
+      if(!v)throw Error('no voice');
+      await new Promise((ok,no)=>{lines.forEach((l,i)=>{const u=new SpeechSynthesisUtterance(l);u.voice=v;u.lang=v.lang;u.onerror=no;if(i===lines.length-1)u.onend=ok;speechSynthesis.speak(u)})})}
+    hear('')}
+  catch(e){hear(reading?t('This device has no voice for this language right now.'):'')}
+  reading=false;access()}
+function hush(){reading=false;voice?.stop();window.speechSynthesis?.cancel();access()}
+$('read-page').onclick=readPage;window.speechSynthesis?.getVoices();
+
+// Commands. A phrase first matches the buttons and links on screen, so everything visible can be spoken.
+const norm=s=>s.toLowerCase().replace(/[๐-๙]/g,c=>c.charCodeAt(0)-3664).replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').replace(/([\u0e00-\u0e7f]) (?=.)/g,'$1').replace(/ (?=[\u0e00-\u0e7f])/g,'').trim();
+const has=(a,b)=>/[\u0e00-\u0e7f]/.test(b)?a.includes(b):(' '+a+' ').includes(' '+b+' ');
+const ONES=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'],EN=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+const digits=s=>s.replace(new RegExp('('+ONES.join('|')+'|ยี่)?สิบ('+ONES.join('|')+'|เอ็ด)?','g'),(_,a,b)=>(a==='ยี่'?20:a?ONES.indexOf(a)*10:10)+(b==='เอ็ด'?1:b?ONES.indexOf(b):0)).replace(new RegExp(ONES.join('|'),'g'),a=>ONES.indexOf(a)).replace(new RegExp('\\b('+EN.join('|')+')\\b','g'),a=>EN.indexOf(a));
+const PAGE=[['office3d',/3มิติ|สามมิติ|ทรีดี|\b3 ?d\b/],['test',/ทดสอบ|ข้อสอบ|\b(test|quiz)\b/],['lab',/จำลอง|simulator|simulation/],['protocols',/โปรโตคอล|protocols?/],['plan',/ทำอะไรก่อน|แผนงาน|build first|\bplan\b/],['guide',/วิธีใช้|how to use|\bhelp\b/],['learn',/บทเรียน|แผนที่|หน้าแรก|หน้าหลัก|\b(lessons?|map|home)\b/]];
+function targets(){
+  const out=[];for(const e of document.querySelectorAll('a[href],button,label.chk')){
+    if(e.closest('#help')||e.disabled||e.id==='skip'||!e.checkVisibility({visibilityProperty:true}))continue;
+    for(const s of new Set([e.getAttribute('aria-label')||'',e.textContent])){const n=norm(s);if(n.length>1)out.push([n,e,s.trim()])}}
+  return out}
+// Returns what was done, or '' when nothing matched.
+function command(text){
+  const said=norm(text).replace(/(ครับ|ค่ะ|คะ|หน่อย| please)+$/,''),all=targets(),press=x=>{x[1].click();return x[2]};if(!said)return'';
+  const same=all.find(x=>x[0]===said);if(same)return press(same);
+  if(/^(หยุด|เงียบ|หยุดอ่าน|หยุดพูด|stop|stop reading|quiet)$/.test(said)){hush();return t('Stop reading')}
+  if(/อ่าน|\bread\b/.test(said)){if(!reading)setTimeout(readPage);return t('Read this page aloud')}
+  if(/ตัว(หนังสือ|อักษร)?(ให้)?(ใหญ่|โต)|ขยายตัว|bigger|larger/.test(said)){set('big',Math.min(2,(S.big||0)+1));return t('Text size')}
+  if(/ตัว(หนังสือ|อักษร)?(ให้)?เล็ก|ย่อตัว|smaller/.test(said)){set('big',Math.max(0,(S.big||0)-1));return t('Text size')}
+  if(/ตัดกัน|คอนทราสต์|ความคมชัด|contrast/.test(said)){set('contrast',!$('contrast').checked);return t('High contrast')}
+  if(/ลด(ภาพ|การ)?เคลื่อนไหว|(less|reduce) (movement|motion)/.test(said)){set('calm',!S.calm);return t('Less movement')}
+  if(/อังกฤษ|\benglish\b/.test(said)){setLang('en');return'English'}
+  if(/ภาษาไทย|\bthai\b/.test(said)){setLang('th');return'ไทย'}
+  const d=digits(said);let m;
+  if((m=d.match(/(?:บทเรียนที่|บทเรียน|บทที่|บท|สถานีที่|สถานี|lesson|stop) ?(\d+)/))&&m[1]>=1&&m[1]<=20){go(m[1]-1,true);return L[m[1]-1][1]}
+  if(m=d.match(/(?:ตอบข้อที่|ตอบข้อ|ตอบ|ข้อที่|ข้อ|answer|option) ?(\d)/)){const b=[...document.querySelectorAll('.opt')].filter(e=>e.checkVisibility()&&!e.closest('.ghost'))[m[1]-1];if(b&&!b.disabled){const s=b.textContent;b.click();return s}}
+  for(const[k,re,name]of[['people',/(\d+) ?(?:คน|people|person)|(?:คน|people) ?(\d+)/,'People in open office'],['hour',/(?:เวลา|time) ?(\d+)|(\d+) ?(?:นาฬิกา|o clock)/,'Time'],['sun',/(?:แดด|แสงแดด|sunlight|sun) ?(\d+)/,'Sunlight on the window']])
+    if(m=d.match(re)){const e=$(k),v=Math.min(+e.max,Math.max(+e.min,+(m[1]??m[2])));S.sim[k]=v;fill();sim();save();if(!$('lab').checkVisibility()&&!$('office').checkVisibility())location.hash='lab';return t(name)+' '+v}
+  const w=said.replace(/^(เปิดหน้า|เปิด|ไปที่หน้า|ไปที่|ไปหน้า|ไปยัง|กดปุ่ม|กด|เลือก|ขอดู|go to |open |click |tap |press |show |select )/,'').replace(/^the /,'').replace(/^(ต่อไป|หน้าต่อไป|หน้าถัดไป|next page)$/,/[a-z]/.test(said)?'next':'ถัดไป').replace(/^(ย้อนกลับ|กลับ)$/,'ก่อนหน้า').replace(/^(go )?back$/,'previous');
+  const hit=all.filter(x=>x[0]===w)[0]||all.filter(x=>has(w,x[0])).sort((a,b)=>b[0].length-a[0].length)[0];if(hit)return press(hit);
+  const page=PAGE.find(p=>p[1].test(w));if(page){location.hash=page[0];return document.querySelector('a[href="#'+page[0]+'"]').textContent}
+  const part=w.length>2&&all.filter(x=>x[0].includes(w)).sort((a,b)=>a[0].length-b[0].length)[0];return part?press(part):''}
+function obey(text){text=text.trim();if(!text)return;const did=command(text);$('help').classList.toggle('used',!!did); // on phones the panel shrinks to show the result
+  hear(did?t('“{0}” → {1}',text,did):t('“{0}”: nothing here matches. Say the words on a button.',text))}
+$('cmd').onsubmit=e=>{e.preventDefault();obey($('say').value);$('say').value='';$('say').focus({preventScroll:true})};
+console.assert(digits('ยี่สิบ')==='20'&&digits('สิบเอ็ด')==='11'&&digits('ห้าคน')==='5คน'&&digits('lesson twelve')==='lesson 12'&&norm('ออฟฟิศ 3 มิติ')==='ออฟฟิศ3มิติ'&&!has('simulation','on'),'voice check');
+
+// The microphone exists only where claude.ai offers dictation; typing always works.
+let ear=null;
+const use=window.claude?.use;
+use?.('tts').then(v=>{voice=v}).catch(()=>{});
+use?.('dictation').then(d=>{
+  if(!d)return;ear=d;$('mic').hidden=false;let on=false;
+  d.onState(({state,reason})=>{on=state!=='idle';$('mic').setAttribute('aria-pressed',on);$('help').classList.toggle('listening',on);if(state==='listening')hear(t('Listening… say a command.'));if(reason==='unavailable')hear(t('Voice input does not work here. Type the command instead.'))});
+  d.onPartial(({text})=>{if(text)hear(text)});d.onFinal(({text})=>obey(text));
+  $('mic').onclick=()=>{if(on){d.stop();return}if(reading)hush();
+    d.start({language:S.lang||'en'}).catch(e=>{if(e.code!=='stopped')hear(t(e.code==='dismissed'||e.code==='rate_limited'?'The microphone did not start. Try again.':'Voice input does not work here. Type the command instead.'))})}}).catch(()=>{});
+
+function boot(d){
+  let old={};try{old=JSON.parse(localStorage.getItem('iot-lessons'))||{}}catch{}
+  S={...S,...old,...d};S.sim={...DEF,...S.sim};
+  $('topic').value=S.topic;fill();paintAll();mapRO.observe($('map'));route()}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script>
+</body>
+</html>
