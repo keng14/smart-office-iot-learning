@@ -8,7 +8,8 @@ A bilingual (Thai/English) web app for learning how smart office IoT systems wor
 - 20 บทเรียน บทละ 3 หน้า: ระบบทำอะไร ทำงานอย่างไร และคำถาม / 20 lessons of three pages each
 - ตัวจำลองออฟฟิศ ปรับเวลา จำนวนคน แดด และเหตุการณ์ได้ / An office automation simulator
 - BACnet, MQTT, KNX, DALI-2, API และตัวลองหัวข้อ MQTT / Protocol guide with an MQTT topic tester
-- แบบทดสอบ 10 ข้อ ทำจบแล้วเปิดออฟฟิศ 3 มิติ / A ten-question test that unlocks the 3D office
+- แบบทดสอบ 10 ข้อ / A ten-question final test
+- ออฟฟิศ 3 มิติ เข้าดูได้ทันที / A 3D office, open from the start
 - สั่งงานด้วยการพิมพ์หรือเสียง อ่านออกเสียง ขยายตัวหนังสือ สีตัดกันชัด / Typed and voice commands, reading aloud, large text, high contrast
 
 ## เปิดใช้งาน / Run it

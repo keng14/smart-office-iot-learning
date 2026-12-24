@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Smart office IoT lessons</title>
-<meta name="claude:search" content="A Thai and English course on smart office IoT systems. After choosing a language and reading a short guide, learners pick stations on a metro-style map of 20 solutions, read how each one senses, decides and acts, and answer a check question. It also has an office automation simulator, a guide to BACnet, MQTT, KNX, DALI-2 and APIs with an MQTT topic tester, a ten-question test, and a 3D office that opens after the test. Voice or typed commands, reading aloud, large text and high contrast are built in. Also known as: IoT training app, smart building tutorial, digital twin demo.">
+<meta name="claude:search" content="A Thai and English course on smart office IoT systems. After choosing a language and reading a short guide, learners pick stations on a metro-style map of 20 solutions, read how each one senses, decides and acts, and answer a check question. It also has an office automation simulator, a guide to BACnet, MQTT, KNX, DALI-2 and APIs with an MQTT topic tester, a ten-question test, and an explorable 3D office. Voice or typed commands, reading aloud, large text and high contrast are built in. Also known as: IoT training app, smart building tutorial, digital twin demo.">
 <meta name="viewport" content="width=device-width">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+Thai:wght@400;600;800&display=swap">
 <style>
@@ -33,7 +33,6 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;min-height:
 #sections{position:relative;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;background:var(--card);border-radius:14px}
 #sections a{flex:none;padding:0 13px;position:relative;z-index:1;transition:color .25s}#sections a[aria-current]{color:#fff}
 #ind{position:absolute;left:0;top:0;height:100%;width:0;border-radius:14px;background:var(--accent);transition:transform .42s var(--ease),width .42s var(--ease)}
-#sections .lock::before{content:"";width:11px;height:9px;border-radius:2px;background:currentColor;margin:6px 7px 0 0;box-shadow:0 -4px 0 -2px currentColor}
 #top #swap{background:var(--solid);border-radius:14px;padding:0 14px}
 @media(max-width:1099px){#top{flex-wrap:wrap}#sections{order:9;width:100%}}
 
@@ -218,13 +217,13 @@ html.contrast :focus-visible{outline:4px solid light-dark(#b00020,#ffd400)!impor
 <body>
 <button id="skip" class="btn on">Skip to content</button>
 <div id="top" hidden><a id="brand" href="#main">Smart office IoT</a>
-<nav id="sections" aria-label="Sections" style="margin:0"><a href="#learn">Lessons</a><a href="#lab">Office simulator</a><a href="#protocols">Protocols</a><a href="#plan">What to build first</a><a href="#test">Final test</a><a href="#office3d" id="nav3">3D office</a><i id="ind"></i></nav>
+<nav id="sections" aria-label="Sections" style="margin:0"><a href="#learn">Lessons</a><a href="#lab">Office simulator</a><a href="#protocols">Protocols</a><a href="#plan">What to build first</a><a href="#test">Final test</a><a href="#office3d">3D office</a><i id="ind"></i></nav>
 <a href="#guide">How to use</a><button id="swap"></button><button id="aid" aria-expanded="false" aria-controls="help"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 8.500l8 1.500 8-1.500M12 10v5M12 15l-4 7M12 15l4 7"/></svg><span>Voice and access</span></button></div>
 <main id="language"><h1><span lang="th">เลือกภาษา</span><br><span lang="en">Choose your language</span></h1><div class="halves">
 <a class="half" lang="th" data-lang="th" href="#guide"><span class="rings" style="--c:var(--accent)"><i></i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M4 24h40M24 4c14 13 14 27 0 40-14-13-14-27 0-40z"/></svg></span><b>ไทย</b>เรียนเป็นภาษาไทย</a>
 <a class="half" lang="en" data-lang="en" href="#guide"><span class="rings" style="--c:var(--accent)"><i></i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M4 24h40M24 4c14 13 14 27 0 40-14-13-14-27 0-40z"/></svg></span><b>English</b>Learn in English</a></div></main>
 <section id="guide" hidden><h1>How to use this course</h1><p class="lead">Five easy steps. You can stop and come back; this browser remembers your place.</p>
-<ol><li style="--c:var(--red)"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="var(--red)" stroke="var(--ink)" stroke-width="6"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M42 62s15-15 15-26a15 15 0 0 0-30 0c0 11 15 26 15 26z"/><circle cx="42" cy="36" r="4"/></g></svg><h2>Pick a stop</h2><p>Tap any circle on the map.</p></li><li style="--c:var(--blue)"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="var(--blue)" stroke="var(--ink)" stroke-width="6"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M27 43l11 11 20-24"/></g></svg><h2>Read and answer</h2><p>A right answer completes the stop.</p></li><li style="--c:var(--amber)"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="var(--amber)" stroke="var(--ink)" stroke-width="6"/><g fill="none" stroke="#16233f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 32h36M24 52h36"/><circle cx="50" cy="32" r="6" fill="var(--amber)"/><circle cx="34" cy="52" r="6" fill="var(--amber)"/></g></svg><h2>Try the office</h2><p>Move the controls and watch it respond.</p></li><li style="--c:var(--green)"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="var(--green)" stroke="var(--ink)" stroke-width="6"/><g fill="none" stroke="#16233f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M29 24h26v36H29zM36 35h12M36 45h12"/></g></svg><h2>Take the test</h2><p>Ten questions, with the reason for each.</p></li><li style="--c:var(--red)"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="var(--red)" stroke="var(--ink)" stroke-width="6"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M42 23l17 9.500v19L42 61l-17-9.500v-19zM25 32.500l17 9.500 17-9.500M42 42v19"/></g></svg><h2>Enter the 3D office</h2><p>It opens when you finish the test.</p></li></ol>
+<ol><li style="--c:var(--red)"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="var(--red)" stroke="var(--ink)" stroke-width="6"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M42 62s15-15 15-26a15 15 0 0 0-30 0c0 11 15 26 15 26z"/><circle cx="42" cy="36" r="4"/></g></svg><h2>Pick a stop</h2><p>Tap any circle on the map.</p></li><li style="--c:var(--blue)"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="var(--blue)" stroke="var(--ink)" stroke-width="6"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M27 43l11 11 20-24"/></g></svg><h2>Read and answer</h2><p>A right answer completes the stop.</p></li><li style="--c:var(--amber)"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="var(--amber)" stroke="var(--ink)" stroke-width="6"/><g fill="none" stroke="#16233f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 32h36M24 52h36"/><circle cx="50" cy="32" r="6" fill="var(--amber)"/><circle cx="34" cy="52" r="6" fill="var(--amber)"/></g></svg><h2>Try the office</h2><p>Move the controls and watch it respond.</p></li><li style="--c:var(--green)"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="var(--green)" stroke="var(--ink)" stroke-width="6"/><g fill="none" stroke="#16233f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M29 24h26v36H29zM36 35h12M36 45h12"/></g></svg><h2>Take the test</h2><p>Ten questions, with the reason for each.</p></li><li style="--c:var(--red)"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="var(--red)" stroke="var(--ink)" stroke-width="6"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M42 23l17 9.500v19L42 61l-17-9.500v-19zM25 32.500l17 9.500 17-9.500M42 42v19"/></g></svg><h2>Enter the 3D office</h2><p>See all 20 systems working together.</p></li></ol>
 <a class="big" href="#main">Start learning</a></section>
 <div id="mainview" hidden>
 <header id="main">
@@ -278,7 +277,7 @@ html.contrast :focus-visible{outline:4px solid light-dark(#b00020,#ffd400)!impor
 
 <section id="test">
 <h2>Final test</h2>
-<p class="lead">Ten questions drawn from all the lessons and protocols. <span>Finish the test to open the 3D office.</span></p>
+<p class="lead">Ten questions drawn from all the lessons and protocols.</p>
 <div class="card" id="quiz"></div>
 </section>
 </main>
@@ -351,7 +350,7 @@ Q.forEach((q,i)=>{const [r,...w]=q.o;q.a=+POS[i];w.splice(q.a,0,r);q.o=w})}
 
 const DEF={hour:14,people:8,sun:85,room:'soon',leak:false,fault:false};
 const PRE={'Morning arrival':{hour:8,people:3,sun:30,room:'soon'},'Afternoon sun':DEF,'Full house':{hour:11,people:12,sun:40,room:'used'},'No-show meeting':{hour:15,people:6,sun:50,room:'noshow'},'Pantry leak':{hour:21,people:0,sun:0,room:'free',leak:true},'Motor fault':{hour:10,people:7,sun:55,room:'free',fault:true},'Office closed':{hour:20,people:0,sun:0,room:'free'}};
-S={pg:0,lang:'',tested:false,done:{},cur:8,sim:{...DEF},topic:'office/+/+/co2',quiz:null};
+S={pg:0,lang:'',done:{},cur:8,sim:{...DEF},topic:'office/+/+/co2',quiz:null};
 
 function simulate(i){
   const occ=i.people>0,blind=i.sun>65?70:0,day=i.sun*(1-blind/100);
@@ -367,7 +366,7 @@ function validFilter(f){const a=f.split('/');return f!==''&&a.every((p,i)=>p==='
 console.assert(matches('office/+/+/co2',TOPICS[0])&&!matches('office/+',TOPICS[0])&&matches('office/#',TOPICS[4])&&!validFilter('a/#/b')&&!validFilter('a+/b'),'MQTT filter check');
 console.assert(simulate({...DEF,people:12}).co2<=800&&simulate({...DEF,people:0}).light===0&&!simulate({...DEF,people:0,hour:20}).sockets,'simulator check');
 
-function save(){try{localStorage.setItem('iot-lessons',JSON.stringify({done:S.done,cur:S.cur,sim:S.sim,topic:S.topic,pg:S.pg,lang:S.lang,tested:S.tested,fold:S.fold,big:S.big,contrast:S.contrast,calm:S.calm}))}catch{}}
+function save(){try{localStorage.setItem('iot-lessons',JSON.stringify({done:S.done,cur:S.cur,sim:S.sim,topic:S.topic,pg:S.pg,lang:S.lang,fold:S.fold,big:S.big,contrast:S.contrast,calm:S.calm}))}catch{}}
 const tag=n=>`<span class="tag" style="background:${LINES[n][1]};color:${LINES[n][2]}">${t(LINES[n][0])}</span>`;
 const opts=(q,pick)=>q.o.map((o,i)=>`<button class="opt ${pick==null?'':i===q.a?'yes':i===pick?'no':''}" data-o="${i}" ${pick==null?'':'disabled'}>${o}</button>`).join('')+(pick==null?'':`<p class="why" role="status"><b>${t(pick===q.a?'Correct.':'Not quite.')}</b> ${q.why}</p>`);
 
@@ -491,14 +490,14 @@ function quiz(){
   if(!z){el.innerHTML=`<h3>${t('Ready when you are')}</h3><p style="margin-top:8px">${t('You get the answer and the reason after each question.')}</p><div class="row"><button class="btn on" data-t="start">${t('Start the test')}</button></div>`;return}
   if(z.at===10){
     const stops=z.miss.filter(m=>Q[m].s>=0),pr=z.miss.length-stops.length;
-    el.innerHTML=`<p class="score">${10-z.miss.length} / 10</p><p style="margin-top:12px">${t(z.miss.length?'Review what you missed, then try a new set.':'Every answer correct.')}</p><div class="unlock"><p>${t('The 3D office is open. See all 20 systems working together.')}</p><a class="big" href="#office3d">${t('Enter the 3D office')}</a></div><div class="row">${stops.map(m=>`<button class="btn" data-r="${m}">${L[m][0]}</button>`).join('')}${pr?`<a href="#protocols">${t('Review protocols')}</a>`:''}</div><div class="row"><button class="btn on" data-t="start">${t('Take a new test')}</button></div>`;return}
+    el.innerHTML=`<p class="score">${10-z.miss.length} / 10</p><p style="margin-top:12px">${t(z.miss.length?'Review what you missed, then try a new set.':'Every answer correct.')}</p><div class="unlock"><p>${t('See all 20 systems working together.')}</p><a class="big" href="#office3d">${t('Enter the 3D office')}</a></div><div class="row">${stops.map(m=>`<button class="btn" data-r="${m}">${L[m][0]}</button>`).join('')}${pr?`<a href="#protocols">${t('Review protocols')}</a>`:''}</div><div class="row"><button class="btn on" data-t="start">${t('Take a new test')}</button></div>`;return}
   const q=Q[z.list[z.at]];
   el.innerHTML=`<div class="bar"><i style="width:${(z.at+(z.pick!=null))*10}%"></i></div><p>${t('Question {0} of 10',z.at+1)}</p><h3 style="margin:6px 0 14px">${q.q}</h3>${opts(q,z.pick)}${z.pick==null?'':`<div class="row"><button class="btn on" data-t="next">${t(z.at===9?'See result':'Next question')}</button></div>`}`}
 $('quiz').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const z=S.quiz;
   if(b.dataset.r)return go(+b.dataset.r,true);
   if(b.dataset.t==='start')start();
-  else if(b.dataset.t==='next'){z.at++;z.pick=null;if(z.at===10){S.tested=true;save();nav3()}}
+  else if(b.dataset.t==='next'){z.at++;z.pick=null;}
   else if(b.dataset.o){z.pick=+b.dataset.o;const id=z.list[z.at];if(z.pick!==Q[id].a)z.miss.push(id)}
   quiz();if(b.dataset.t){const q=$('quiz');q.classList.remove('fromR');void q.offsetWidth;q.classList.add('fromR')}else $('quiz').classList.remove('fromR');($('quiz').querySelector('[data-t]')||$('quiz').querySelector('.opt')).focus({preventScroll:true})});
 
@@ -533,11 +532,9 @@ async function open3(){
   loading=false}
 
 /* pages: #language (first), #guide, #office3d; any other name is a section of the main page */
-function nav3(){$('nav3').classList.toggle('lock',!S.tested);$('nav3').title=S.tested?'':t('3D office (after the test)')}
 const PAGES=['learn','lab','protocols','plan','test'];let shown='';
 function route(){
   const h=location.hash.slice(1),v=!h||!S.lang||h==='language'?'language':h==='guide'?'guide':h==='office3d'?'office':'mainview',page=PAGES.includes(h)?h:'learn';
-  if(v==='office'&&!S.tested){location.replace('#test');return}
   for(const id of['language','guide','mainview','office'])$(id).hidden=id!==v;
   for(const id of PAGES)$(id).hidden=id!==page;$('main').hidden=page!=='learn';
   for(const id of['mainview','top'])$(id).classList.toggle('reading',h==='lesson');
@@ -560,7 +557,7 @@ function paintAll(){
   document.documentElement.lang=S.lang||'en';build();
   FIX.forEach(([n,raw,s])=>n.nodeValue=raw.replace(s,()=>t(s)));ARIA.forEach(([e,s])=>e.setAttribute('aria-label',t(s)));
   $('swap').textContent=S.lang==='th'?'English':'ไทย';$('swap').lang=S.lang==='th'?'en':'th';
-  paintMap();paintLab();paintProtos();paintPlan();draw();lesson();marks();sim();topic();quiz();nav3();chips();info();remark();access();hear('')}
+  paintMap();paintLab();paintProtos();paintPlan();draw();lesson();marks();sim();topic();quiz();chips();info();remark();access();hear('')}
 function setLang(l){ear?.stop(); // it listens in one language
   S.lang=l;save();paintAll()}
 $('swap').addEventListener('click',()=>setLang(S.lang==='th'?'en':'th'));
